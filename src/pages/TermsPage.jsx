@@ -53,7 +53,14 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-bold text-slate-950 mb-2">5. Contact and Inquiries</h2>
+            <h2 className="text-lg font-bold text-slate-950 mb-2">5. MUTAL WhatsApp Service</h2>
+            <p>
+              MUTAL only connects renters with landlords and house owners. Falcus Media Ltd is not a party to any tenancy, does not own or inspect the listed properties, and is not responsible for payments or agreements between users. Landlords must only list properties they are allowed to rent out, with true details and real photos. We may remove any listing or block any user at any time.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-lg font-bold text-slate-950 mb-2">6. Contact and Inquiries</h2>
             <p>
               Questions regarding these Terms of Service should be directed to <span className="text-slate-900 font-semibold">info@falcusmedia.com</span>.
             </p>
