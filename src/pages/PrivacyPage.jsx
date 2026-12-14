@@ -70,11 +70,11 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-lg font-bold text-slate-950 mb-2">6. MUTAL WhatsApp Service</h2>
             <p className="mb-2">
-              MUTAL is a WhatsApp service run by Falcus Media Ltd that connects renters with landlords and house owners in Lagos and Abuja.
+              MUTAL is a WhatsApp service run by Falcus Media Ltd that connects renters with landlords and house owners.
             </p>
             <ul className="list-disc pl-5 space-y-1 text-slate-600">
               <li><span className="text-slate-900 font-semibold">What we collect:</span> your WhatsApp number and profile name, the messages you send MUTAL, property details (location, rent, rooms, description) and photos and videos landlords send, the location pin a landlord shares for a house, and search and inspection requests from renters.</li>
-              <li><span className="text-slate-900 font-semibold">Location pin:</span> landlords share the house's location pin on WhatsApp so we can check the house is in Lagos or Abuja. We use it only to verify and show the listing's location, and we never track your location after you share it.</li>
+              <li><span className="text-slate-900 font-semibold">Location pin:</span> landlords share the house's location pin on WhatsApp so we can check the house is where the listing says it is. We use it only to verify and show the listing's location, and we never track your location after you share it.</li>
               <li><span className="text-slate-900 font-semibold">Utility bill (optional):</span> a landlord may send a photo of a utility bill to get a Verified badge. OpenAI reads the bill only to check that its address matches the listing. We keep the result (verified or not), not the bill photo itself.</li>
               <li><span className="text-slate-900 font-semibold">How we use it:</span> to publish listings, match renters to houses, pass inspection requests between renters and owners, check that listing photos show a real property, verify listing locations, and keep the service safe.</li>
               <li><span className="text-slate-900 font-semibold">Who processes it:</span> messages are delivered through Meta's WhatsApp Business Platform. Data is stored with Supabase (database hosting), and OpenAI processes message text, photos and optional utility bills so MUTAL can understand requests. We do not sell your data or use it for advertising.</li>
