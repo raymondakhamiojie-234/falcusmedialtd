@@ -4,7 +4,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { ROUTE_META, metaFor } from '../src/data/seo.js';
 
-const html = readFileSync('dist/index.html', 'utf8');
+export function prerenderMeta(outDir = 'dist') {
+const html = readFileSync(`${outDir}/index.html`, 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 function withMeta(path) {
@@ -21,9 +22,13 @@ function withMeta(path) {
 }
 
 for (const path of Object.keys(ROUTE_META)) {
-  if (path === '/') { writeFileSync('dist/index.html', withMeta('/')); continue; }
-  mkdirSync(`dist${path}`, { recursive: true });
-  writeFileSync(`dist${path}/index.html`, withMeta(path));
-  writeFileSync(`dist${path}.html`, withMeta(path));
+  if (path === '/') { writeFileSync(`${outDir}/index.html`, withMeta('/')); continue; }
+  mkdirSync(`${outDir}${path}`, { recursive: true });
+  writeFileSync(`${outDir}${path}/index.html`, withMeta(path));
+  writeFileSync(`${outDir}${path}.html`, withMeta(path));
   console.log('prerendered head for', path);
 }
+}
+
+// Allow `node scripts/prerender-meta.mjs` too.
+if (import.meta.url === `file://${process.argv[1]}`) prerenderMeta();
