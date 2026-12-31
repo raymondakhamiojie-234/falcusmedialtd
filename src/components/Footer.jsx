@@ -101,6 +101,15 @@ export default function Footer({ onOpenAuditModal }) {
               >
                 <span className="font-bold text-sm">f</span>
               </a>
+              <a
+                href="https://www.tiktok.com/@falcusmedialtd"
+                target="_blank"
+                rel="noreferrer"
+                className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all cursor-pointer"
+                aria-label="TikTok"
+              >
+                <span className="font-bold text-[10px]">TikTok</span>
+              </a>
               <button
                 onClick={handleWhatsApp}
                 className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all cursor-pointer"
