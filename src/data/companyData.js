@@ -24,7 +24,7 @@ export const COMPANY = {
     { name: "Mount-Zion Uzu", role: "Marketing Director" }
   ],
   taxNote: "Registered for tax with a Joint Tax Board (JTB) Tax Identification Number, issued 15 March 2024.",
-  metaStatus: "Meta-verified business (business verification completed in 2024)",
+  metaStatus: "Meta-verified business",
   metaPartnerNote: "We are a Meta-verified business. We are not listed as an official Meta Business Partner.",
   cacSearchUrl: "https://search.cac.gov.ng",
   email: "support@falcusmedia.com",
@@ -96,7 +96,7 @@ export const TRUST_FAQS = [
   },
   {
     q: "Are you an official Meta partner?",
-    a: "We are a Meta-verified business (business verification completed in 2024). We are not listed as an official Meta Business Partner, and we have no special escalation line inside Meta; appeals go through the same channels available to every business."
+    a: "We are a Meta-verified business. We are not listed as an official Meta Business Partner, and we have no special escalation line inside Meta; appeals go through the same channels available to every business."
   },
   {
     q: "Do you ask for my password?",

@@ -43,7 +43,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-lg font-bold text-foreground mb-2">4. Access to Your Meta Assets</h2>
             <p>
-              Falcus Media Ltd is a Meta-verified business (business verification completed in 2024); we are not listed as an official Meta Business Partner. We never ask for your personal password. When we manage a Page for you, access is only through Meta Business portfolio roles that you control and can remove at any time, and we use that access only for the work you asked us to do.
+              Falcus Media Ltd is a Meta-verified business; we are not listed as an official Meta Business Partner. We never ask for your personal password. When we manage a Page for you, access is only through Meta Business portfolio roles that you control and can remove at any time, and we use that access only for the work you asked us to do.
             </p>
           </section>
 
