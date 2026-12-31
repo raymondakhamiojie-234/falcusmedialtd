@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, MessageCircle, Phone, Mail, Award } from 'lucide-react';
 import { WHATSAPP_NUMBER, SUPPORT_EMAIL } from '../data/servicesData';
+import { COMPANY } from '../data/companyData';
 
 export default function Footer({ onOpenAuditModal }) {
   const currentYear = new Date().getFullYear();
@@ -29,7 +30,7 @@ export default function Footer({ onOpenAuditModal }) {
               Ready to grow your business with a strategy that actually works?
             </h3>
             <p className="text-sm sm:text-base text-white/90">
-              Get a free growth audit and discover exactly how we can unlock your monetization and multiply your audience reach.
+              Get a free audit of your Page or account and an honest view of what we can and can't do for you.
             </p>
           </div>
 
@@ -71,7 +72,7 @@ export default function Footer({ onOpenAuditModal }) {
             </div>
 
             <p className="text-sm text-gray-400 leading-relaxed">
-              Growth-focused digital marketing and social media agency. Certified Meta Tech Solution Provider & Google Partner empowering creators, influencers, and brands.
+              Facebook creator Page management and monetization, Meta and Google ads, and account appeal support for creators and businesses across Africa. Meta-verified business (business verification completed December 2026). Operating since 2023.
             </p>
 
             <div className="space-y-2 text-xs text-gray-400">
@@ -107,20 +108,6 @@ export default function Footer({ onOpenAuditModal }) {
               >
                 <MessageCircle size={15} />
               </button>
-              <Link
-                to="/services"
-                className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all cursor-pointer"
-                aria-label="Instagram"
-              >
-                <span className="font-bold text-sm">ig</span>
-              </Link>
-              <Link
-                to="/services"
-                className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all cursor-pointer"
-                aria-label="YouTube"
-              >
-                <span className="font-bold text-sm">yt</span>
-              </Link>
             </div>
           </div>
 
@@ -135,12 +122,12 @@ export default function Footer({ onOpenAuditModal }) {
               </li>
               <li>
                 <Link to="/services" className="hover:text-white transition-colors block">
-                  Account Recovery & Strike Appeals
+                  Creator Page Monetization Management
                 </Link>
               </li>
               <li>
                 <Link to="/services" className="hover:text-white transition-colors block">
-                  Monetization & Payout Restoration
+                  Account Appeals & Policy Compliance
                 </Link>
               </li>
               <li>
@@ -150,7 +137,7 @@ export default function Footer({ onOpenAuditModal }) {
               </li>
               <li>
                 <Link to="/services" className="hover:text-white transition-colors block">
-                  WhatsApp Business API Automation
+                  Influencer Campaign Management
                 </Link>
               </li>
               <li>
@@ -177,7 +164,12 @@ export default function Footer({ onOpenAuditModal }) {
               </li>
               <li>
                 <Link to="/case-studies" className="hover:text-white transition-colors block">
-                  Case Studies (25+)
+                  Results & Proof
+                </Link>
+              </li>
+              <li>
+                <Link to="/company" className="hover:text-white transition-colors block">
+                  Company Information
                 </Link>
               </li>
               <li>
@@ -193,23 +185,22 @@ export default function Footer({ onOpenAuditModal }) {
             </ul>
           </div>
 
-          {/* Trust Badges & Free Direct Action */}
+          {/* Company registration facts */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white">Agency Direct Desk</h4>
-            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-3">
-              <div className="flex items-center space-x-2 text-xs font-bold text-emerald-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Zero Account Needed</span>
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white">Company Information</h4>
+            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2 text-xs text-gray-400 leading-relaxed">
+              <div className="text-white font-bold">{COMPANY.legalName}</div>
+              <div>
+                Registered with the Corporate Affairs Commission (CAC), Nigeria. RC {COMPANY.rcNumber}.{' '}
+                <a href={COMPANY.cacSearchUrl} target="_blank" rel="noreferrer" className="text-indigo-300 hover:text-white underline">
+                  Verify us on CAC
+                </a>
               </div>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Connect directly with certified consultants without registration hurdles or portal logins.
-              </p>
-              <button
-                onClick={onOpenAuditModal}
-                className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#6366FF] to-[#7B35FF] hover:from-[#5457EE] hover:to-[#6E2BE6] shadow-md transition-all cursor-pointer"
-              >
-                Instant Free Audit
-              </button>
+              <div>Incorporated {COMPANY.incorporated} under CAMA 2020.</div>
+              <div>Registered office: {COMPANY.registeredOffice}.</div>
+              <Link to="/company" className="inline-block pt-1 text-indigo-300 hover:text-white font-semibold">
+                Full company details →
+              </Link>
             </div>
           </div>
 
@@ -218,7 +209,7 @@ export default function Footer({ onOpenAuditModal }) {
         {/* Bottom Bar: Copyright & Dedicated Legal Routes */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
           <div>
-            © {currentYear} Falcus Media Ltd. All rights reserved.
+            © {currentYear} FALCUS MEDIA LTD (RC 7022717). All rights reserved.
           </div>
 
           <div className="flex items-center space-x-6">

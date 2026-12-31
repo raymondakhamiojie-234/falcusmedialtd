@@ -77,7 +77,7 @@ export default function ServicesSection({ onOpenAuditModal, onViewCaseStudies })
               Who We Are, What We Do
             </h2>
             <p className="text-base sm:text-lg text-slate-600 max-w-2xl mt-3">
-              Full-funnel digital marketing, creator monetization, and account recovery systems designed to deliver measurable scale.
+              Facebook creator Page monetization management, Meta and Google ads, content strategy and honest account appeal support.
             </p>
           </div>
 
@@ -85,7 +85,7 @@ export default function ServicesSection({ onOpenAuditModal, onViewCaseStudies })
             to="/case-studies"
             className="self-start md:self-auto inline-flex items-center space-x-2 px-6 py-3.5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-[#6366FF] to-[#7B35FF] hover:from-[#5457EE] hover:to-[#6E2BE6] shadow-lg shadow-indigo-600/25 hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer"
           >
-            <span>View All 25+ Case Studies</span>
+            <span>See Our Results</span>
             <ArrowUpRight size={17} />
           </Link>
         </div>
@@ -178,15 +178,15 @@ export default function ServicesSection({ onOpenAuditModal, onViewCaseStudies })
           <div className="max-w-3xl mx-auto text-center mb-10">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-4 border border-emerald-200">
               <Sparkles size={13} />
-              <span>INSTANT SERVICE DISPATCH</span>
+              <span>QUICK SERVICE REQUEST</span>
             </div>
 
             <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-950 mb-3">
-              Need a Specific Account or Growth Service?
+              Need Help With a Specific Platform?
             </h3>
             
             <p className="text-sm sm:text-base text-slate-600">
-              Select your platform and requested service below. Clicking request instantly routes your inquiry to our 24/7 dedicated WhatsApp support desk with full pricing details.
+              Select your platform and service below. Clicking request opens a pre-filled WhatsApp message to our support line, and we reply with pricing and next steps.
             </p>
           </div>
 
@@ -246,7 +246,7 @@ export default function ServicesSection({ onOpenAuditModal, onViewCaseStudies })
             <div className="flex items-center justify-center space-x-4 mt-4 text-[11px] text-slate-500">
               <span className="flex items-center">
                 <CheckCircle size={12} className="text-emerald-600 mr-1" />
-                Verified Agency Delivery
+                Written agreement
               </span>
               <span>•</span>
               <span className="flex items-center">
@@ -256,7 +256,7 @@ export default function ServicesSection({ onOpenAuditModal, onViewCaseStudies })
               <span>•</span>
               <span className="flex items-center">
                 <CheckCircle size={12} className="text-emerald-600 mr-1" />
-                Fast 24hr Turnaround
+                We never ask for passwords
               </span>
             </div>
           </div>

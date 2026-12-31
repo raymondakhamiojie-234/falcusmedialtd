@@ -11,6 +11,7 @@ import {
   CheckCircle2, 
   ArrowUpRight 
 } from 'lucide-react';
+import CompanyInfo from '../components/CompanyInfo';
 
 export default function AboutPage({ onOpenAuditModal }) {
   const coreValues = [
@@ -22,12 +23,12 @@ export default function AboutPage({ onOpenAuditModal }) {
     {
       icon: TrendingUp,
       title: "Performance",
-      description: "Obsessed with measurable business outcomes: unlocked payouts, ROAS, verified page badges, and qualified customer leads."
+      description: "Focused on outcomes we can measure and show: creator earnings, payouts, leads and sales."
     },
     {
       icon: Shield,
       title: "Transparency",
-      description: "Full visibility into ad dashboards, compliance escalation steps, and algorithm adaptation timelines."
+      description: "Creators see their earnings in Meta's own dashboard, and we publish our real results with proof."
     },
     {
       icon: Lightbulb,
@@ -39,23 +40,23 @@ export default function AboutPage({ onOpenAuditModal }) {
   const pillars = [
     {
       title: "Protection, not punishment",
-      desc: "Safeguarding creators from automated strikes, wrongful suspensions, and algorithmic suppression via certified Meta partner channels."
+      desc: "Helping creators stay within platform rules, and filing evidence-based appeals through Meta's standard channels when something goes wrong. Outcomes are decided by Meta."
     },
     {
       title: "Monetization, not guesswork",
-      desc: "Clearing payout holds, setting up compliant payment profiles, and expanding in-stream ads and branded sponsorship deals."
+      desc: "Managing creator Page monetization and paying creators their share, including creators in markets where Facebook monetization isn't available."
     },
     {
       title: "Systems, not luck",
-      desc: "Replacing random viral hopes with proven vertical video structures, audience retention hooks, and automated WhatsApp CRM funnels."
+      desc: "Replacing random viral hopes with consistent content plans, retention-focused hooks and clear reporting."
     }
   ];
 
   const industries = [
-    { name: "Content Creators & Influencers", desc: "Monetization unlocks, account restoration, brand partnership kits." },
-    { name: "E-Commerce & Retail", desc: "High-ROAS Meta & Google conversion campaigns and catalog ads." },
+    { name: "Content Creators & Influencers", desc: "Page monetization management, appeal support, brand partnership kits." },
+    { name: "E-Commerce & Retail", desc: "Meta & Google conversion campaigns and catalog ads." },
     { name: "Beauty & Fashion", desc: "Visual storytelling, viral TikTok hooks, and influencer seeding." },
-    { name: "Real Estate & Property", desc: "High-ticket lead generation funnels and WhatsApp automated qualification." },
+    { name: "Real Estate & Property", desc: "Lead generation campaigns on Meta and Google." },
     { name: "Education & Coaching", desc: "Course sales, community building, and webinar lead generation." },
     { name: "SMEs & Startups", desc: "Sustainable omnichannel social media management and brand positioning." }
   ];
@@ -78,7 +79,7 @@ export default function AboutPage({ onOpenAuditModal }) {
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            A modern digital marketing agency built for brands and content creators that demand measurable growth—not vanity metrics. We combine technical platform access, creative storytelling, and data systems to deliver scalable outcomes.
+            FALCUS MEDIA LTD is a Nigerian company (CAC RC 7022717, incorporated 20 June 2023) that manages Facebook creator Pages and their monetization, runs Meta and Google ads, and helps with account appeals. We are a Meta-verified business (business verification completed December 2026).
           </p>
         </div>
       </section>
@@ -95,24 +96,24 @@ export default function AboutPage({ onOpenAuditModal }) {
                 Built to Turn Talent into Sustainable Digital Wealth
               </h2>
               <p className="text-slate-600 leading-relaxed">
-                Falcus Media Ltd was founded to solve a major crisis in the African digital space: talented creators producing millions of views while struggling with account bans, demonetization, or burning advertising budgets without sales.
+                Falcus Media Ltd was set up to solve a real problem in the African creator economy: talented creators getting millions of views but earning little, often because Facebook monetization isn't available where they live, or because of restrictions they don't know how to handle. Our founders worked in creator monetization before incorporating the company in 2023.
               </p>
               <p className="text-slate-600 leading-relaxed">
-                Over the past 5+ years, we have achieved an unprecedented <strong>95% success rate</strong> in recovering permanently suspended creator pages, unfreezing millions of Naira in trapped ad revenues, and helping creators scale into verified digital businesses.
+                From January to October 2026 we managed <strong>over US$261,000</strong> in Facebook creator earnings for about 247 client Pages and paid out <strong>over US$179,800</strong> to creators. In 2025 (January–August), over ₦549 million in creator monetization was received and passed through to creators.
               </p>
 
               <div className="grid grid-cols-3 gap-4 pt-4">
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-                  <div className="text-2xl font-black text-indigo-600">95%</div>
-                  <div className="text-[11px] text-slate-500 uppercase font-bold mt-1">Resolution Rate</div>
+                  <div className="text-2xl font-black text-indigo-600">US$261K+</div>
+                  <div className="text-[11px] text-slate-500 uppercase font-bold mt-1">Managed, Jan–Oct 2026</div>
                 </div>
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-                  <div className="text-2xl font-black text-emerald-600">5+ Yrs</div>
-                  <div className="text-[11px] text-slate-500 uppercase font-bold mt-1">Experience</div>
+                  <div className="text-2xl font-black text-emerald-600">2023</div>
+                  <div className="text-[11px] text-slate-500 uppercase font-bold mt-1">Operating Since</div>
                 </div>
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-                  <div className="text-2xl font-black text-pink-600">30M+</div>
-                  <div className="text-[11px] text-slate-500 uppercase font-bold mt-1">Total Reach</div>
+                  <div className="text-2xl font-black text-pink-600">≈247</div>
+                  <div className="text-[11px] text-slate-500 uppercase font-bold mt-1">Pages Managed</div>
                 </div>
               </div>
             </div>
@@ -120,9 +121,9 @@ export default function AboutPage({ onOpenAuditModal }) {
             <div className="lg:col-span-6">
               <div className="rounded-3xl overflow-hidden border border-slate-200/90 shadow-xl bg-white p-2">
                 <img
-                  src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80"
-                  alt="Falcus Media marketing strategists analyzing live data"
-                  className="w-full h-96 object-cover rounded-2xl"
+                  src="/proof/laff-nation-2026.webp"
+                  alt="Meta Business Suite earnings screenshot: Laff Nation, approx. US$31.6K earned Jan 1 to Dec 12, 2026"
+                  className="w-full h-auto rounded-2xl"
                 />
               </div>
             </div>
@@ -156,7 +157,7 @@ export default function AboutPage({ onOpenAuditModal }) {
               </div>
               <h3 className="text-xl font-bold text-slate-950 mb-3">Our Vision</h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                To become Africa's premier creator growth accelerator, giving everyday content creators the fastest, most reliable path to fame, monetization, and generational wealth.
+                To be the most trusted partner for African creators who want to earn from their content, wherever they live.
               </p>
             </div>
 
@@ -165,9 +166,9 @@ export default function AboutPage({ onOpenAuditModal }) {
               <div className="w-12 h-12 rounded-2xl bg-white/20 text-white flex items-center justify-center mb-6">
                 <Shield size={24} />
               </div>
-              <h3 className="text-xl font-bold mb-3">Certified Partner</h3>
+              <h3 className="text-xl font-bold mb-3">Verified & Registered</h3>
               <p className="text-sm text-white/90 leading-relaxed">
-                Official Meta Tech Solution Provider & Google Partner with dedicated agency escalation portals for instant resolution of policy violations and payouts.
+                CAC-registered (RC 7022717) and a Meta-verified business (business verification completed December 2026). We are not listed as an official Meta Business Partner and we never claim special access inside Meta.
               </p>
             </div>
 
@@ -201,7 +202,7 @@ export default function AboutPage({ onOpenAuditModal }) {
                 The Falcus Philosophy
               </h3>
               <p className="text-xs sm:text-sm text-slate-500">
-                Why thousands of creators trust our agency frameworks over trial and error
+                How we work with every creator and client
               </p>
             </div>
 
@@ -243,6 +244,13 @@ export default function AboutPage({ onOpenAuditModal }) {
         </div>
       </section>
 
+      {/* 4b. Company information */}
+      <section className="py-20 bg-[#F8FAFC] border-b border-slate-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <CompanyInfo />
+        </div>
+      </section>
+
       {/* 5. Bottom Page Action */}
       <section className="py-16 bg-[#F8FAFC] text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
@@ -250,7 +258,7 @@ export default function AboutPage({ onOpenAuditModal }) {
             Want to Work with Falcus Media Ltd?
           </h2>
           <p className="text-sm text-slate-600 max-w-xl mx-auto mb-8">
-            Whether you need urgent account recovery, monetization unlock, or an ongoing social marketing team, we are ready to assist.
+            Whether you need Page monetization management, help with an appeal, or an ongoing marketing team, talk to us.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

@@ -180,7 +180,7 @@ export default function BlogPage({ onOpenAuditModal }) {
             </p>
 
             <div className="p-4 rounded-xl bg-indigo-50 border border-indigo-100 mb-6 text-xs text-indigo-900">
-              💡 <strong>Key Takeaway:</strong> Implementing strict compliance checks and automated audience response funnels safeguards creator revenue and scales brand partnerships.
+              💡 <strong>Key Takeaway:</strong> Staying within platform rules protects creator revenue, and nobody can honestly guarantee the outcome of an appeal.
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3">

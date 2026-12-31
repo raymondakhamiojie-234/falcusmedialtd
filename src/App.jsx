@@ -14,6 +14,7 @@ import BlogPage from './pages/BlogPage';
 import ContactPage from './pages/ContactPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
+import CompanyPage from './pages/CompanyPage';
 
 export default function App() {
   const [isAuditModalOpen, setIsAuditModalOpen] = useState(false);
@@ -56,6 +57,10 @@ export default function App() {
             <Route 
               path="/privacy" 
               element={<PrivacyPage />} 
+            />
+            <Route 
+              path="/company" 
+              element={<CompanyPage />} 
             />
             <Route 
               path="/terms" 

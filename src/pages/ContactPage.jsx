@@ -19,7 +19,7 @@ export default function ContactPage() {
     email: '',
     phone: '',
     pageLink: '',
-    serviceInterest: 'Account Suspension & Restriction Recovery',
+    serviceInterest: 'Account Suspension & Restriction Appeal',
     message: ''
   });
 
@@ -60,7 +60,7 @@ export default function ContactPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-5">
             <Mail size={14} />
-            <span>24/7 AGENCY DIRECT DESK</span>
+            <span>CONTACT FALCUS MEDIA</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-950 tracking-tight leading-tight mb-6">
@@ -68,7 +68,7 @@ export default function ContactPage() {
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            Ready to transform your digital presence, resolve account restrictions, or build automated customer funnels? Get in touch with us today.
+            Questions about Page monetization, ads or an account restriction? Get in touch. We never ask for your password.
           </p>
         </div>
       </section>
@@ -87,7 +87,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="text-xl font-bold text-slate-950 mb-2">WhatsApp Live Chat</h3>
                 <p className="text-sm text-slate-600 mb-4">
-                  Instant response. Chat directly with an active account strategist in real-time.
+                  Chat with our team on WhatsApp during our working hours.
                 </p>
                 <div className="text-emerald-700 font-bold text-base mb-6 font-mono">
                   {WHATSAPP_NUMBER}
@@ -111,7 +111,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="text-xl font-bold text-slate-950 mb-2">Direct Phone Call</h3>
                 <p className="text-sm text-slate-600 mb-4">
-                  Speak directly with our senior consulting team regarding enterprise and brand scaling.
+                  Call our team about Page management, ads or brand campaigns.
                 </p>
                 <div className="text-indigo-700 font-bold text-base mb-6 font-mono">
                   {WHATSAPP_NUMBER}
@@ -260,12 +260,12 @@ export default function ContactPage() {
                       onChange={(e) => setFormData({ ...formData, serviceInterest: e.target.value })}
                       className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-indigo-500 cursor-pointer"
                     >
-                      <option value="Account Suspension & Restriction Recovery">Account Suspension & Restriction Recovery</option>
+                      <option value="Account Suspension & Restriction Appeal">Account Suspension & Restriction Appeal</option>
                       <option value="Demonetization & Payout Issues">Demonetization & Payout Issues</option>
                       <option value="Social Media Strategy & Monetization">Social Media Strategy & Monetization</option>
                       <option value="Paid Ads Management (Meta & Google)">Paid Ads Management (Meta & Google)</option>
                       <option value="Short-Form Video & Content Creation">Short-Form Video & Content Creation</option>
-                      <option value="WhatsApp Business API Automation">WhatsApp Business API Automation</option>
+                      <option value="Creator Page Monetization Management">Creator Page Monetization Management</option>
                     </select>
                   </div>
 
@@ -300,7 +300,7 @@ export default function ContactPage() {
 
                   <div className="flex items-center justify-center space-x-2 text-xs text-slate-500 pt-1">
                     <ShieldCheck size={14} className="text-emerald-600" />
-                    <span>Confidential & encrypted. No account sign-up needed.</span>
+                    <span>Confidential. No account sign-up needed.</span>
                   </div>
 
                 </form>
@@ -319,30 +319,30 @@ export default function ContactPage() {
                 <div className="text-xs text-slate-600 space-y-1 leading-relaxed">
                   <div><strong>Monday – Friday:</strong> 8:00 AM – 7:00 PM (WAT)</div>
                   <div><strong>Saturday:</strong> 9:00 AM – 4:00 PM (WAT)</div>
-                  <div><strong>WhatsApp Emergency Desk:</strong> 24/7 Priority Monitoring</div>
+                  <div><strong>WhatsApp:</strong> messages outside these hours are answered the next working day</div>
                 </div>
               </div>
 
               <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 shadow-sm space-y-4">
                 <div className="flex items-center space-x-3 text-emerald-600 font-bold text-sm">
                   <MapPin size={18} />
-                  <span>Headquarters & Coverage</span>
+                  <span>Registered Office & Coverage</span>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Falcus Media Ltd serves creators and corporate brands across Lagos, Abuja, Port Harcourt, and internationally across the UK, US, Ghana, and South Africa.
+                  FALCUS MEDIA LTD (CAC RC 7022717), 2 Ekezue Street, Off Eziokpor Road, Obiaruku, Ukwuani LGA, Delta State, Nigeria. We work with creators in Nigeria and other African countries, remotely.
                 </p>
               </div>
 
               <div className="p-6 rounded-2xl bg-gradient-to-br from-[#6366FF] to-[#7B35FF] text-white shadow-md">
-                <h4 className="font-bold text-base mb-1">Need Urgent Account Recovery?</h4>
+                <h4 className="font-bold text-base mb-1">Page or Account Restricted?</h4>
                 <p className="text-xs text-white/90 leading-relaxed mb-4">
-                  Account suspensions should be escalated within 30 days of enforcement. Connect directly with our team.
+                  Appeal windows are limited, so don't wait. We'll audit the issue and tell you honestly what an appeal can and can't do. Outcomes are decided by Meta.
                 </p>
                 <button
                   onClick={handleWhatsApp}
                   className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-[#6366FF] bg-white hover:bg-slate-100 transition-all cursor-pointer shadow"
                 >
-                  WhatsApp Emergency Recovery
+                  Ask About an Appeal on WhatsApp
                 </button>
               </div>
 

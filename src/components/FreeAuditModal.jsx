@@ -53,7 +53,7 @@ export default function FreeAuditModal({ isOpen, onClose }) {
             <h3 className="text-2xl font-extrabold text-slate-950 mb-2">Audit Request Booked!</h3>
             
             <p className="text-sm text-slate-600 leading-relaxed mb-6">
-              Thank you, <strong className="text-slate-950">{name}</strong>. Our senior growth strategist will audit your <span className="text-indigo-600 font-semibold">{platform}</span> profile and reach out within 24 hours to <strong className="text-slate-950">{contactInfo}</strong> with your actionable audit report.
+              Thank you, <strong className="text-slate-950">{name}</strong>. Our team will review your <span className="text-indigo-600 font-semibold">{platform}</span> profile and reach out to <strong className="text-slate-950">{contactInfo}</strong>, usually within one working day.
             </p>
 
             <div className="space-y-3">
@@ -173,7 +173,7 @@ export default function FreeAuditModal({ isOpen, onClose }) {
                 className="w-full py-3 px-6 rounded-xl font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 active:scale-[0.99] transition-all text-xs cursor-pointer flex items-center justify-center space-x-2"
               >
                 <MessageCircle size={15} />
-                <span>Instant WhatsApp Consultation</span>
+                <span>WhatsApp Consultation</span>
               </button>
 
             </form>

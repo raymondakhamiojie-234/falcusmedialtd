@@ -26,6 +26,7 @@ import {
   generateWhatsAppLink, 
   WHATSAPP_NUMBER 
 } from '../data/servicesData';
+import { TRUST_FAQS, CLIENT_PROTECTION } from '../data/companyData';
 
 export default function ServicesPage({ onOpenAuditModal }) {
   const [selectedPlatform, setSelectedPlatform] = useState('Facebook');
@@ -52,7 +53,7 @@ export default function ServicesPage({ onOpenAuditModal }) {
     {
       icon: Target,
       title: "Paid Advertising (Meta & Google)",
-      desc: "Certified partner ad campaigns optimized strictly for conversions, high Return on Ad Spend (ROAS), and scalable lead generation without wasted budget.",
+      desc: "Meta and Google ad campaigns set up and managed for conversions and lead generation, with clear reporting on what your budget achieved.",
       features: ["Audience Targeting & Retargeting", "Ad Creative & Copywriting", "A/B Testing Frameworks", "Bi-Weekly ROI Reporting"]
     },
     {
@@ -62,21 +63,21 @@ export default function ServicesPage({ onOpenAuditModal }) {
       features: ["Viral 3-Second Hook Strategy", "Vertical Video Production", "Thumbnail Optimization", "Monetization Threshold Pacing"]
     },
     {
-      icon: MessageCircle,
-      title: "WhatsApp Business Automation",
-      desc: "Connect your social ad traffic directly to automated WhatsApp funnels to capture leads in seconds, answer customer questions, and close sales automatically.",
-      features: ["WhatsApp Business API Setup", "Automated Lead Qualification", "Broadcast Campaign Engines", "CRM Integration"]
+      icon: Layers,
+      title: "Creator Page Monetization Management",
+      desc: "We manage Facebook creator Pages and their monetization and pay creators their share, including creators in markets where Facebook monetization isn't available. Jan–Oct 2026: over US$261K managed, over US$179.8K paid out.",
+      features: ["Monetization Setup & Monitoring", "Written Revenue Share (creator keeps 75–80% typical)", "Regular Payouts", "Access via Roles You Control"]
     },
     {
       icon: ShieldCheck,
-      title: "Account Restoration & Strike Clearance",
-      desc: "Urgent recovery for permanently disabled Facebook pages, demonetized channels, and payout restriction release through Meta Agency Escalation portals.",
-      features: ["Direct Meta Agency Escalation", "Policy Audit & Appeal Defense", "Payout Handshake Linking", "Strike Clearance"]
+      title: "Account Appeals & Policy Compliance",
+      desc: "Help for disabled Pages, demonetization and payout restrictions: we audit the issue, prepare evidence and file appeals through Meta's standard appeal and support channels. Meta decides the outcome; we never guarantee it.",
+      features: ["Policy & Enforcement Audit", "Evidence Preparation", "Appeals via Meta's Standard Channels", "Milestone-Based, Written Fees"]
     },
     {
       icon: TrendingUp,
       title: "Influencer Campaign Management",
-      desc: "End-to-end influencer partnerships connecting Nigerian brands with verified content creators to amplify reach, trust, and direct product sales.",
+      desc: "Influencer partnerships connecting brands with content creators to grow reach, trust and sales.",
       features: ["Creator Vetting & Matching", "Campaign Contract Management", "Deliverable Tracking", "Sales Attribution Analytics"]
     }
   ];
@@ -84,26 +85,19 @@ export default function ServicesPage({ onOpenAuditModal }) {
   const processSteps = [
     { step: "01", title: "Diagnostic Audit", desc: "We analyze your page status, past strikes, ad metrics, or content bottlenecks." },
     { step: "02", title: "Tailored Strategy", desc: "We develop a custom action plan and transparent pricing for your specific goals." },
-    { step: "03", title: "Direct Execution", desc: "Our team implements campaigns or escalates appeals via official agency channels." },
+    { step: "03", title: "Execution", desc: "Our team runs campaigns or files appeals through Meta's standard appeal and support channels." },
     { step: "04", title: "Compounding Growth", desc: "Continuous monitoring, reporting, and optimization to ensure sustained profit." }
   ];
 
   const faqs = [
+    ...TRUST_FAQS,
     {
-      q: "How does the WhatsApp Service Dispatch work?",
-      a: "When you select a platform and service from the dropdown and click 'Request on WhatsApp', an official pre-filled WhatsApp message opens directly on your phone or desktop to our support line (+234 903 525 0086) with zero account creation required."
+      q: "How long does an appeal take?",
+      a: "It depends on Meta. Some appeals are answered in days, others take weeks, and some are refused. We tell you honestly what we see in the audit before you pay for recovery work."
     },
     {
-      q: "How long does account restoration take?",
-      a: "Typical policy appeals and payout restriction fixes take between 7 to 21 days depending on whether escalation requires manual Meta engineering review. We boast an overall 95% resolution success rate."
-    },
-    {
-      q: "Do I need to give you my personal passwords?",
-      a: "No! As a certified Meta Tech Solution Provider and agency, we request access through official Agency Partner handshakes or Business Manager access. We will never ask for your personal account passwords."
-    },
-    {
-      q: "Can you help unlock monetization for accounts outside Nigeria?",
-      a: "Yes, we support creators across Nigeria, Ghana, Kenya, South Africa, the UK, and the US with cross-border monetization profiles and international creator setups."
+      q: "How does the WhatsApp service request work?",
+      a: "When you pick a platform and service and click 'Request on WhatsApp', a pre-filled message opens to our support line (+234 903 525 0086). No sign-up needed."
     }
   ];
 
@@ -130,7 +124,7 @@ export default function ServicesPage({ onOpenAuditModal }) {
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            From strategic account management and performance paid ads to high-urgency strike clearance and WhatsApp automation.
+            Facebook creator Page monetization management, Meta and Google ads, content strategy, and honest help with account appeals.
           </p>
         </div>
       </section>
@@ -144,13 +138,13 @@ export default function ServicesPage({ onOpenAuditModal }) {
             <div className="text-center max-w-2xl mx-auto mb-8">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3 border border-emerald-200">
                 <Sparkles size={13} />
-                <span>INSTANT WHATSAPP DISPATCH</span>
+                <span>QUICK WHATSAPP REQUEST</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 mb-2">
                 Order a Service or Request Pricing
               </h2>
               <p className="text-sm text-slate-600">
-                Pick your platform and specific requirement. Our 24/7 WhatsApp desk receives your inquiry with zero account creation required.
+                Pick your platform and what you need. Your inquiry opens in WhatsApp, pre-filled for our support line. No sign-up needed.
               </p>
             </div>
 
@@ -222,7 +216,7 @@ export default function ServicesPage({ onOpenAuditModal }) {
               Comprehensive Growth Systems
             </h2>
             <p className="text-sm sm:text-base text-slate-600">
-              We design every campaign to move the needle where it matters: followers, conversions, and unlocked revenue.
+              We focus on what matters: creator earnings, conversions and revenue.
             </p>
           </div>
 
@@ -306,6 +300,13 @@ export default function ServicesPage({ onOpenAuditModal }) {
               <span>FREQUENTLY ASKED QUESTIONS</span>
             </div>
             <h2 className="text-3xl font-extrabold text-slate-950">Got Questions About Our Services?</h2>
+          </div>
+
+          <div id="client-protection" className="mb-8 p-6 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <h3 className="text-base font-bold text-slate-950 mb-3">Client protection</h3>
+            <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              {CLIENT_PROTECTION.map((c) => <li key={c}>{c}</li>)}
+            </ul>
           </div>
 
           <div className="space-y-4">

@@ -18,31 +18,19 @@ export default function Hero({ onOpenAuditModal }) {
 
   const heroPillars = [
     {
-      badge: "CREATOR MONETIZATION & ADS",
-      title: "Elevate Your Brand & Creator Earnings With Social Media Excellence",
-      subtitle: "We help Nigerian & global creators turn attention into $10K+ monthly revenue, resolve restricted payouts, and build scalable growth engines.",
-      highlight: "Social Media Excellence",
-      cta: "Get Started Now",
-      statNumber: "₦50M+",
-      statLabel: "Revenue Restored & Scaled"
+      badge: "FACEBOOK CREATOR MONETIZATION",
+      subtitle: "We manage Facebook creator Pages and pay creators their share. Jan–Oct 2026: over US$261,000 in creator earnings managed and over US$179,800 paid out to creators.",
+      cta: "Get Started Now"
     },
     {
-      badge: "ACCOUNT RESTORATION SPECIALISTS",
-      title: "Recover Suspended Accounts & Unlock Restricted Monetization Fast",
-      subtitle: "Official Meta Tech Solution Provider with direct escalation channels. We clear policy strikes, fix demonetization, and reinstate accounts with a 95% success rate.",
-      highlight: "Restricted Monetization Fast",
-      cta: "Audit My Account",
-      statNumber: "95%",
-      statLabel: "Case Resolution Success Rate"
+      badge: "ACCOUNT APPEALS, DONE HONESTLY",
+      subtitle: "Restricted, demonetized or disabled? We audit the issue, prepare evidence and file appeals through Meta's standard appeal and support channels. Meta decides the outcome; we never guarantee it.",
+      cta: "Audit My Account"
     },
     {
-      badge: "FULL-SERVICE PERFORMANCE MARKETING",
-      title: "Scale Your Social Media Empire With Data-Driven Strategies",
-      subtitle: "Stop burning ad budget on vanity metrics. We run high-converting Meta & Google campaigns, vertical video hooks, and automated WhatsApp sales funnels.",
-      highlight: "Data-Driven Strategies",
-      cta: "Explore Our Systems",
-      statNumber: "30M+",
-      statLabel: "Total Audience Reached"
+      badge: "CREATORS ACROSS AFRICA",
+      subtitle: "Creators in markets where Facebook monetization isn't available, such as Cameroon, Zambia and Zimbabwe, earn through our Nigeria-based Page management and typically keep 75–80%.",
+      cta: "Talk to Our Team"
     }
   ];
 
@@ -79,16 +67,16 @@ export default function Hero({ onOpenAuditModal }) {
 
           <div className="hidden sm:inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-medium">
             <Award size={14} className="text-indigo-600" />
-            <span>Meta Tech Solution Provider & Google Partner</span>
+            <span>Meta-verified business · CAC RC 7022717</span>
           </div>
         </div>
 
         {/* Hero Title & Subtitle */}
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-slate-950 tracking-tight leading-[1.12] mb-6">
-            Elevate Your Brand With{' '}
+            Real Facebook Earnings for{' '}
             <span className="bg-gradient-to-r from-[#6366FF] via-[#7B35FF] to-[#D946EF] bg-clip-text text-transparent">
-              Social Media Excellence
+              African Creators
             </span>
           </h1>
 
@@ -141,27 +129,24 @@ export default function Hero({ onOpenAuditModal }) {
             
             <div className="relative rounded-2xl overflow-hidden bg-slate-900 aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center">
               
-              {/* Creator with Laptop Photography */}
+              {/* Real proof: Meta Business Suite earnings screenshot */}
               <img
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80"
-                alt="Digital creator smiling with laptop celebrating social media success"
-                className="w-full h-full object-cover object-center"
+                src="/proof/laff-nation-2026.webp"
+                alt="Meta Business Suite earnings screenshot: Laff Nation, approx. US$31.6K earned Jan 1 to Dec 12, 2026"
+                className="w-full h-full object-contain object-center bg-[#0A0A0A]"
               />
 
               {/* Gradient lighting mask over the photo */}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
 
-              {/* Centered Overlay Quote */}
-              <div className="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10 text-left max-w-lg z-20">
+              {/* Caption */}
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 text-left max-w-lg z-20">
                 <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-500/90 text-white text-xs font-semibold mb-2 shadow-sm">
                   <CheckCircle size={13} />
-                  <span>Verified Creator Growth Results</span>
+                  <span>Real proof, shared with the creator's permission</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white drop-shadow-md">
-                  "Falcus Media scaled our audience from 50K to 1M+ reach."
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-200 mt-1">
-                  Average payout recovery timeline: <span className="text-white font-semibold">14 days</span>
+                <p className="text-xs sm:text-sm text-slate-100 drop-shadow-md">
+                  Laff Nation, a Page we manage: approx. US$31.6K earned Jan 1 – Dec 12, 2026 (Meta Business Suite).
                 </p>
               </div>
 
@@ -203,50 +188,26 @@ export default function Hero({ onOpenAuditModal }) {
             </svg>
           </div>
 
-          {/* Floating Glassmorphism Metric Card 1: Top-Right "Realtime Reach + Sparkline" */}
-          <div className="hidden md:block absolute -top-6 right-8 lg:right-16 bg-white/95 border border-slate-200/90 rounded-2xl p-4 shadow-xl backdrop-blur-xl animate-float-slow z-30 w-52">
-            <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-              <span>Audience Growth</span>
-              <span className="flex items-center text-emerald-600 font-bold">+34.8%</span>
-            </div>
-            <div className="text-2xl font-extrabold text-slate-900 mb-2">1,248,600</div>
-            {/* Sparkline SVG */}
-            <svg className="w-full h-8 stroke-emerald-500 fill-none" viewBox="0 0 100 24">
-              <path d="M0 20 Q 20 18, 35 12 T 60 14 T 80 5 T 100 2" strokeWidth="2.5" strokeLinecap="round" />
-            </svg>
+          {/* Floating Metric Card 1: creator earnings managed */}
+          <div className="hidden md:block absolute -top-6 right-8 lg:right-16 bg-white/95 border border-slate-200/90 rounded-2xl p-4 shadow-xl backdrop-blur-xl animate-float-slow z-30 w-56">
+            <div className="text-xs text-slate-500 mb-1">Creator earnings managed</div>
+            <div className="text-2xl font-extrabold text-slate-900">US$261K+</div>
+            <div className="text-[11px] text-slate-500">Jan–Oct 2026, from our books</div>
           </div>
 
-          {/* Floating Glassmorphism Metric Card 2: Top-Left "Pie Chart Breakdown" */}
-          <div className="hidden md:block absolute -top-8 left-8 lg:left-14 bg-white/95 border border-slate-200/90 rounded-2xl p-4 shadow-xl backdrop-blur-xl animate-float-reverse z-30 w-56">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs text-slate-500 font-medium">Conversion Rate</span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700">ROAS 4.8x</span>
-            </div>
-            <div className="flex items-center space-x-3">
-              {/* Mini SVG Donut Chart */}
-              <div className="relative w-12 h-12 flex-shrink-0">
-                <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
-                  <path className="stroke-slate-200" strokeWidth="4" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                  <path className="stroke-indigo-600" strokeDasharray="75, 100" strokeWidth="4" strokeLinecap="round" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                </svg>
-                <div className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-slate-900">75%</div>
-              </div>
-              <div className="text-xs">
-                <div className="text-slate-900 font-bold text-sm">₦5.4M / mo</div>
-                <div className="text-slate-500 text-[11px]">Organic + Ads Sales</div>
-              </div>
-            </div>
+          {/* Floating Metric Card 2: Pages managed */}
+          <div className="hidden md:block absolute -top-8 left-8 lg:left-14 bg-white/95 border border-slate-200/90 rounded-2xl p-4 shadow-xl backdrop-blur-xl animate-float-reverse z-30 w-52">
+            <div className="text-xs text-slate-500 mb-1">Creator Pages managed</div>
+            <div className="text-2xl font-extrabold text-slate-900">≈247</div>
+            <div className="text-[11px] text-slate-500">Nigeria & other African countries</div>
           </div>
 
-          {/* Floating Metric Card 3: Bottom-Right "Revenue Restored" */}
+          {/* Floating Metric Card 3: Petermic1 */}
           <div className="hidden lg:block absolute -bottom-8 right-6 bg-white/95 border border-slate-200/90 rounded-2xl p-4 shadow-xl backdrop-blur-xl animate-float-reverse z-30 w-64">
-            <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-              <span>Payout Security</span>
-              <span className="text-emerald-600 font-bold">100% Cleared</span>
-            </div>
-            <div className="text-xl font-extrabold text-slate-900">₦2,500,000 Payout</div>
+            <div className="text-xs text-slate-500 mb-1">Creator milestone</div>
+            <div className="text-lg font-extrabold text-slate-900">First US$10,000</div>
             <p className="text-[11px] text-slate-600 mt-1">
-              Restored via Meta Agency Management portal in 14 days.
+              Petermic1, a comedian from Cameroon, earned his first US$10K on Facebook working with us.
             </p>
           </div>
 
@@ -258,22 +219,23 @@ export default function Hero({ onOpenAuditModal }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-10 border-t border-slate-200/80">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-            <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-1">95%</div>
-            <div className="text-xs sm:text-sm text-slate-500 font-medium">Issue Resolution Rate</div>
+            <div className="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-1">US$261K+</div>
+            <div className="text-xs sm:text-sm text-slate-500 font-medium">Creator earnings managed, Jan–Oct 2026</div>
           </div>
           <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-            <div className="text-3xl sm:text-4xl font-extrabold text-indigo-600 mb-1">5+ Years</div>
-            <div className="text-xs sm:text-sm text-slate-500 font-medium">Platform Management</div>
+            <div className="text-3xl sm:text-4xl font-extrabold text-emerald-600 mb-1">US$179.8K+</div>
+            <div className="text-xs sm:text-sm text-slate-500 font-medium">Paid out to creators, Jan–Oct 2026</div>
           </div>
           <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-            <div className="text-3xl sm:text-4xl font-extrabold text-emerald-600 mb-1">₦50M+</div>
-            <div className="text-xs sm:text-sm text-slate-500 font-medium">Revenue Restored & Scaled</div>
+            <div className="text-3xl sm:text-4xl font-extrabold text-indigo-600 mb-1">≈247</div>
+            <div className="text-xs sm:text-sm text-slate-500 font-medium">Creator Facebook Pages managed</div>
           </div>
           <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
-            <div className="text-3xl sm:text-4xl font-extrabold text-pink-600 mb-1">30M+</div>
-            <div className="text-xs sm:text-sm text-slate-500 font-medium">Total Audience Reached</div>
+            <div className="text-3xl sm:text-4xl font-extrabold text-pink-600 mb-1">Since 2023</div>
+            <div className="text-xs sm:text-sm text-slate-500 font-medium">CAC-registered, RC 7022717</div>
           </div>
         </div>
+        <p className="text-[11px] text-slate-400 text-center mt-4">Figures from Falcus Media Ltd's own records. <a href="#proof" className="underline hover:text-slate-600">See proof of earnings</a>. Earnings vary and are not guaranteed.</p>
       </div>
 
     </section>

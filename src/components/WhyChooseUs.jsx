@@ -5,19 +5,19 @@ export default function WhyChooseUs({ onOpenAuditModal }) {
   const points = [
     {
       title: "Strategy first — no guesswork, no hype",
-      desc: "Every campaign begins with extensive audience demographic audits, competitor benchmarking, and compliance checks before a single Naira is spent."
+      desc: "Every project starts with an audit of your Page, audience and policy standing before any money is spent."
     },
     {
       title: "Data-driven decisions, not vanity metrics",
-      desc: "Likes and views don't pay bills. We optimize exclusively for revenue, return on ad spend (ROAS), high-ticket lead volume, and monetized view minutes."
+      desc: "Likes and views don't pay bills. We measure what earns: creator payouts, monetized views, leads and sales."
     },
     {
       title: "Clear communication & honest reporting",
-      desc: "Full transparency with detailed bi-weekly performance summaries showing exactly what is working, what was adjusted, and how revenue was earned."
+      desc: "Creators see their earnings in Meta's own dashboard, and we publish our real results with proof. No made-up numbers."
     },
     {
       title: "Built for long-term sustainable growth",
-      desc: "We avoid black-hat shortcuts that trigger platform bans. We install durable organic and paid systems that compound your brand value over years."
+      desc: "We don't sell accounts, followers or views, and we avoid shortcuts that break platform rules and get Pages banned."
     }
   ];
 
@@ -37,7 +37,7 @@ export default function WhyChooseUs({ onOpenAuditModal }) {
             </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight mb-8">
-              Why Top Creators & Businesses Choose{' '}
+              Why Creators & Businesses Choose{' '}
               <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
                 Falcus Media Ltd
               </span>
@@ -63,40 +63,40 @@ export default function WhyChooseUs({ onOpenAuditModal }) {
 
           </div>
 
-          {/* Right Column: Certified Partner Card + High Quality Visual */}
+          {/* Right Column: Verification card */}
           <div className="lg:col-span-5">
             <div className="relative">
               
-              {/* Partner Credentials Card */}
+              {/* Verification Card */}
               <div className="rounded-3xl p-8 sm:p-10 bg-gradient-to-br from-[#6366FF] via-[#7B35FF] to-[#9333EA] text-white shadow-2xl relative overflow-hidden">
                 
                 <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-white/10 rounded-full blur-2xl" />
 
                 <div className="inline-flex items-center space-x-2 px-4 py-2 bg-white/20 rounded-full text-xs font-bold tracking-wide uppercase mb-6 backdrop-blur-md">
                   <Award size={15} />
-                  <span>Meta Tech Solution Provider</span>
+                  <span>Verified & Registered</span>
                 </div>
 
                 <h3 className="text-2xl sm:text-3xl font-extrabold mb-4 leading-snug">
-                  Certified Meta & Google Partner Agency
+                  A Company You Can Check
                 </h3>
 
                 <p className="text-sm sm:text-base text-white/90 leading-relaxed mb-8">
-                  As an officially verified tech solution partner, Falcus Media maintains direct lines to internal platform policy teams, priority support escalation portals, and early access to monetization features.
+                  FALCUS MEDIA LTD is registered with Nigeria's Corporate Affairs Commission (RC 7022717) and is a Meta-verified business (business verification completed December 2026). We are not listed as an official Meta Business Partner, and we don't claim special access inside Meta.
                 </p>
 
                 <div className="space-y-3 pt-6 border-t border-white/20">
                   <div className="flex items-center space-x-3 text-xs sm:text-sm font-semibold">
                     <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-xs">✓</span>
-                    <span>Direct Meta escalation for account suspensions</span>
+                    <span>CAC RC 7022717 · <a href="https://search.cac.gov.ng" target="_blank" rel="noreferrer" className="underline">verify on CAC</a></span>
                   </div>
                   <div className="flex items-center space-x-3 text-xs sm:text-sm font-semibold">
                     <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-xs">✓</span>
-                    <span>High-volume Google & Meta ad billing limits</span>
+                    <span>We never ask for your personal password</span>
                   </div>
                   <div className="flex items-center space-x-3 text-xs sm:text-sm font-semibold">
                     <span className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-xs">✓</span>
-                    <span>Dedicated technical account managers</span>
+                    <span>No guaranteed outcomes; written, milestone-based fees</span>
                   </div>
                 </div>
 

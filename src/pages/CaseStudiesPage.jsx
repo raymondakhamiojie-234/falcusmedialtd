@@ -21,6 +21,8 @@ import {
   ArrowUpRight
 } from 'lucide-react';
 import { CASE_STUDIES, CATEGORIES } from '../data/caseStudies';
+import ProofGallery from '../components/ProofGallery';
+import CreatorsSection from '../components/CreatorsSection';
 
 export default function CaseStudiesPage({ onOpenAuditModal }) {
   const [searchTerm, setSearchTerm] = useState('');
@@ -67,15 +69,15 @@ export default function CaseStudiesPage({ onOpenAuditModal }) {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-purple-50 border border-purple-100 text-purple-700 text-xs font-bold uppercase tracking-wider mb-5">
             <Award size={14} />
-            <span>25+ REAL-WORLD INFLUENCER VICTORIES</span>
+            <span>DOCUMENTED RESULTS • FROM OUR BOOKS</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-950 tracking-tight leading-tight mb-6">
-            Influencer Agency <span className="bg-gradient-to-r from-[#6366FF] via-[#A855F7] to-[#EC4899] bg-clip-text text-transparent">Case Studies</span>
+            Results & <span className="bg-gradient-to-r from-[#6366FF] via-[#A855F7] to-[#EC4899] bg-clip-text text-transparent">Proof</span>
           </h1>
 
           <p className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            Empowering Nigerian and global content creators through proven policy compliance, account restoration, and monetization acceleration.
+            Real figures from Falcus Media Ltd's own records and Meta's earnings dashboard. We removed every case study we could not back with a record.
           </p>
         </div>
       </section>
@@ -85,20 +87,20 @@ export default function CaseStudiesPage({ onOpenAuditModal }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
             <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-sm">
-              <div className="text-3xl font-extrabold text-purple-600">95%</div>
-              <div className="text-xs text-slate-500 font-semibold uppercase mt-1">Resolution Rate</div>
+              <div className="text-3xl font-extrabold text-purple-600">US$261K+</div>
+              <div className="text-xs text-slate-500 font-semibold uppercase mt-1">Managed, Jan–Oct 2026</div>
             </div>
             <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-sm">
-              <div className="text-3xl font-extrabold text-emerald-600">5+ Years</div>
-              <div className="text-xs text-slate-500 font-semibold uppercase mt-1">Platform Management</div>
+              <div className="text-3xl font-extrabold text-emerald-600">US$179.8K+</div>
+              <div className="text-xs text-slate-500 font-semibold uppercase mt-1">Paid to Creators, Jan–Oct 2026</div>
             </div>
             <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-sm">
-              <div className="text-3xl font-extrabold text-indigo-600">25+</div>
-              <div className="text-xs text-slate-500 font-semibold uppercase mt-1">Documented Cases</div>
+              <div className="text-3xl font-extrabold text-indigo-600">≈247</div>
+              <div className="text-xs text-slate-500 font-semibold uppercase mt-1">Creator Pages Managed</div>
             </div>
             <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-sm">
-              <div className="text-3xl font-extrabold text-amber-500">₦50M+</div>
-              <div className="text-xs text-slate-500 font-semibold uppercase mt-1">Trapped Revenue Unlocked</div>
+              <div className="text-3xl font-extrabold text-amber-500">₦549M+</div>
+              <div className="text-xs text-slate-500 font-semibold uppercase mt-1">To Creators, Jan–Aug 2025</div>
             </div>
           </div>
         </div>
@@ -117,7 +119,7 @@ export default function CaseStudiesPage({ onOpenAuditModal }) {
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                 <input
                   type="text"
-                  placeholder="Search case studies..."
+                  placeholder="Search results..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
@@ -148,7 +150,7 @@ export default function CaseStudiesPage({ onOpenAuditModal }) {
             </div>
 
             <div className="text-xs text-slate-500 mt-3 pt-3 border-t border-slate-200/80 flex items-center justify-between">
-              <span>Showing <strong className="text-indigo-600">{filteredCases.length}</strong> case studies</span>
+              <span>Showing <strong className="text-indigo-600">{filteredCases.length}</strong> documented results</span>
               {searchTerm && (
                 <button 
                   onClick={() => setSearchTerm('')} 
@@ -164,7 +166,7 @@ export default function CaseStudiesPage({ onOpenAuditModal }) {
           {filteredCases.length === 0 ? (
             <div className="text-center py-20 bg-slate-50 border border-slate-200 rounded-2xl">
               <AlertCircle size={40} className="text-slate-400 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-slate-900 mb-1">No Case Studies Found</h3>
+              <h3 className="text-lg font-bold text-slate-900 mb-1">No Results Found</h3>
               <p className="text-sm text-slate-500">Try adjusting your search criteria or category filter.</p>
             </div>
           ) : (
@@ -194,7 +196,7 @@ export default function CaseStudiesPage({ onOpenAuditModal }) {
                         <div>
                           <div className="flex flex-wrap items-center gap-2 mb-2">
                             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-indigo-50 text-indigo-700 border border-indigo-100">
-                              Case #{study.id}
+                              Result #{study.id}
                             </span>
                             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-slate-100 text-slate-600">
                               {study.category}
@@ -231,7 +233,7 @@ export default function CaseStudiesPage({ onOpenAuditModal }) {
                           <div className="p-4 rounded-xl bg-red-50 border border-red-200/80">
                             <div className="flex items-center space-x-2 text-red-700 text-xs font-bold uppercase tracking-wider mb-2">
                               <AlertCircle size={14} />
-                              <span>The Challenge</span>
+                              <span>The Situation</span>
                             </div>
                             <p className="text-sm text-slate-700 leading-relaxed">
                               {study.challenge}
@@ -241,7 +243,7 @@ export default function CaseStudiesPage({ onOpenAuditModal }) {
                           <div className="p-4 rounded-xl bg-indigo-50 border border-indigo-200/80">
                             <div className="flex items-center space-x-2 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-2">
                               <Target size={14} />
-                              <span>Falcus Media Solution</span>
+                              <span>What We Did</span>
                             </div>
                             <p className="text-sm text-slate-700 leading-relaxed">
                               {study.solution}
@@ -271,13 +273,13 @@ export default function CaseStudiesPage({ onOpenAuditModal }) {
 
                         <div className="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
                           <span className="text-slate-500">
-                            Experiencing a similar suspension or restriction?
+                            Want results like these for your Page?
                           </span>
                           <button
                             onClick={onOpenAuditModal}
                             className="inline-flex items-center space-x-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors cursor-pointer"
                           >
-                            <span>Get Free Account Audit</span>
+                            <span>Get a Free Audit</span>
                             <ArrowUpRight size={14} />
                           </button>
                         </div>
@@ -291,6 +293,10 @@ export default function CaseStudiesPage({ onOpenAuditModal }) {
 
         </div>
       </section>
+
+      {/* 4. Proof screenshots and creators */}
+      <ProofGallery showStats={false} />
+      <CreatorsSection />
 
     </div>
   );

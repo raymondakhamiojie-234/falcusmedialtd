@@ -18,7 +18,7 @@ export default function PrivacyPage() {
           </div>
           <div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-950">Privacy Policy</h1>
-            <p className="text-xs text-slate-500">Falcus Media Ltd • Last Updated: December 2026</p>
+            <p className="text-xs text-slate-500">FALCUS MEDIA LTD (CAC RC 7022717) • Last Updated: December 2026</p>
           </div>
         </div>
 
@@ -54,16 +54,16 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-bold text-slate-950 mb-2">4. Meta & Google Partner Compliance</h2>
+            <h2 className="text-lg font-bold text-slate-950 mb-2">4. Access to Your Meta Assets</h2>
             <p>
-              As a verified Meta Tech Solution Provider and Google Partner, our internal procedures adhere to developer data security standards. Any account management handshakes conducted through Meta Business Manager are performed under strict enterprise security protocols.
+              Falcus Media Ltd is a Meta-verified business (business verification completed December 2026); we are not listed as an official Meta Business Partner. We never ask for your personal password. When we manage a Page for you, access is only through Meta Business portfolio roles that you control and can remove at any time, and we use that access only for the work you asked us to do.
             </p>
           </section>
 
           <section>
             <h2 className="text-lg font-bold text-slate-950 mb-2">5. Data Retention & Deletion</h2>
             <p>
-              We retain consultation records only as long as necessary to complete your requested services or maintain compliance records. You can request complete deletion of your contact data at any time by emailing <span className="text-slate-900 font-semibold">info@falcusmedia.com</span>.
+              We retain consultation records only as long as necessary to complete your requested services or maintain compliance records. You can request complete deletion of your contact data at any time by emailing <span className="text-slate-900 font-semibold">support@falcusmedia.com</span>.
             </p>
           </section>
 
@@ -79,7 +79,7 @@ export default function PrivacyPage() {
               <li><span className="text-slate-900 font-semibold">How we use it:</span> to publish listings, match renters to houses, pass inspection requests between renters and owners, check that listing photos show a real property, verify listing locations, and keep the service safe.</li>
               <li><span className="text-slate-900 font-semibold">Who processes it:</span> messages are delivered through Meta's WhatsApp Business Platform. Data is stored with Supabase (database hosting), and OpenAI processes message text, photos and optional utility bills so MUTAL can understand requests. We do not sell your data or use it for advertising.</li>
               <li><span className="text-slate-900 font-semibold">Sharing:</span> when a renter asks to inspect a listing, the owner receives the request and the renter's WhatsApp number so they can arrange a time.</li>
-              <li><span className="text-slate-900 font-semibold">Retention and deletion:</span> we keep listings and chats while your listing or search is active, then delete or anonymise them. To have your MUTAL data erased, email <span className="text-slate-900 font-semibold">info@falcusmedia.com</span> from your email or message +234 903 525 0086 on WhatsApp, and we will erase it within 30 days.</li>
+              <li><span className="text-slate-900 font-semibold">Retention and deletion:</span> we keep listings and chats while your listing or search is active, then delete or anonymise them. To have your MUTAL data erased, email <span className="text-slate-900 font-semibold">support@falcusmedia.com</span> from your email or message +234 903 525 0086 on WhatsApp, and we will erase it within 30 days.</li>
             </ul>
           </section>
 

@@ -109,7 +109,7 @@ export default function ContactSection() {
               </div>
               <h3 className="text-xl font-bold text-slate-950 mb-2">Direct Phone Call</h3>
               <p className="text-sm text-slate-600 mb-4">
-                Speak directly with our senior consulting team regarding enterprise and brand partnerships.
+                Call our team about Page management, ads or brand campaigns.
               </p>
               <div className="text-indigo-700 font-bold text-base mb-6 font-mono">
                 {WHATSAPP_NUMBER}
@@ -249,12 +249,12 @@ export default function ContactSection() {
                   onChange={(e) => setFormData({ ...formData, serviceInterest: e.target.value })}
                   className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-indigo-500 cursor-pointer"
                 >
-                  <option value="Account Suspension & Restriction Recovery">Account Suspension & Restriction Recovery</option>
+                  <option value="Account Suspension & Restriction Appeal">Account Suspension & Restriction Appeal</option>
                   <option value="Demonetization & Payout Issues">Demonetization & Payout Issues</option>
                   <option value="Social Media Strategy & Monetization">Social Media Strategy & Monetization</option>
                   <option value="Paid Ads Management (Meta & Google)">Paid Ads Management (Meta & Google)</option>
                   <option value="Short-Form Video & Content Creation">Short-Form Video & Content Creation</option>
-                  <option value="WhatsApp Business API Automation">WhatsApp Business API Automation</option>
+                  <option value="Creator Page Monetization Management">Creator Page Monetization Management</option>
                   <option value="Other Custom Solution">Other Custom Solution</option>
                 </select>
               </div>

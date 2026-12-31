@@ -11,7 +11,7 @@ export default function Navbar({ onOpenAuditModal }) {
     { path: '/', label: 'Home' },
     { path: '/about', label: 'About' },
     { path: '/services', label: 'Services' },
-    { path: '/case-studies', label: 'Case Studies' },
+    { path: '/case-studies', label: 'Results' },
     { path: '/blog', label: 'Blog' },
     { path: '/contact', label: 'Contact' }
   ];
