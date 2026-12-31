@@ -99,7 +99,7 @@ export default function AboutPage({ onOpenAuditModal }) {
                 Falcus Media Ltd was set up to solve a real problem in the African creator economy: talented creators getting millions of views but earning little, often because Facebook monetization isn't available where they live, or because of restrictions they don't know how to handle. Our founders worked in creator monetization before incorporating the company in 2023.
               </p>
               <p className="text-slate-600 leading-relaxed">
-                From January to October 2026 we managed <strong>over US$261,000</strong> in Facebook creator earnings for about 247 client Pages and paid out <strong>over US$179,800</strong> to creators. In 2025 (January–August), over ₦549 million in creator monetization was received and passed through to creators.
+                From January to October 2026 we managed <strong>over US$261,000</strong> in Facebook creator earnings for about 247 client Pages and paid out <strong>over US$179,800</strong> to creators. In 2025 we managed <strong>over US$500,000</strong> in creator earnings, and more than 10 creator Pages earned over US$10,000 a month.
               </p>
 
               <div className="grid grid-cols-3 gap-4 pt-4">

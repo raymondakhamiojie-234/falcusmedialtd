@@ -52,9 +52,9 @@ export const RESULTS = [
     detail: "Pages from Nigeria and other African countries."
   },
   {
-    value: "₦549M+",
-    label: "Passed through to creators in 2025",
-    detail: "Creator monetization received and passed through to creators, Jan–Aug 2025."
+    value: "US$500K+",
+    label: "Creator earnings managed in 2025",
+    detail: "More than 10 creator Pages earned over US$10,000 a month in 2025."
   }
 ];
 
@@ -146,7 +146,7 @@ export const TRUST_FAQS = [
   },
   {
     q: "How much have creators earned with Falcus Media?",
-    a: "From January to October 2026 we managed over US$261,000 in Facebook creator earnings for client Pages and paid out over US$179,800 to creators. In 2025 (January–August) over ₦549 million in creator monetization was received and passed through to creators. Earnings vary and are not guaranteed."
+    a: "From January to October 2026 we managed over US$261,000 in Facebook creator earnings for client Pages and paid out over US$179,800 to creators. In 2025 we managed over US$500,000 in creator earnings, with more than 10 creator Pages earning over US$10,000 a month. Earnings vary and are not guaranteed."
   },
   {
     q: "Can creators outside Nigeria work with you?",

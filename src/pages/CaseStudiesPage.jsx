@@ -99,8 +99,8 @@ export default function CaseStudiesPage({ onOpenAuditModal }) {
               <div className="text-xs text-slate-500 font-semibold uppercase mt-1">Creator Pages Managed</div>
             </div>
             <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-sm">
-              <div className="text-3xl font-extrabold text-amber-500">₦549M+</div>
-              <div className="text-xs text-slate-500 font-semibold uppercase mt-1">To Creators, Jan–Aug 2025</div>
+              <div className="text-3xl font-extrabold text-amber-500">US$500K+</div>
+              <div className="text-xs text-slate-500 font-semibold uppercase mt-1">Creator Earnings, 2025</div>
             </div>
           </div>
         </div>

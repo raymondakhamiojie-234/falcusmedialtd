@@ -24,12 +24,12 @@ export const CASE_STUDIES = [
   },
   {
     id: 3,
-    title: "Over ₦549 million passed through to creators in 2025",
+    title: "Over US$500,000 in creator earnings managed in 2025",
     category: "Creator Monetization",
     challenge: "Creator monetization has to be received, accounted for and passed on to the right creators.",
     solution: "We receive creator monetization for the Pages we manage and pass it through to the creators.",
-    result: "From January to August 2025, over ₦549 million in creator monetization was received and passed through to creators.",
-    metrics: { amount: "₦549M+", period: "Jan–Aug 2025", flow: "To creators" },
+    result: "In 2025 we managed over US$500,000 in creator earnings, and more than 10 creator Pages earned over US$10,000 a month.",
+    metrics: { amount: "US$500K+", period: "2025", pages: "10+ at $10K/mo" },
     iconName: "BarChart3"
   },
   {
