@@ -69,7 +69,7 @@ export default function AboutPage({ onOpenAuditModal }) {
       
         title={<>About Falcus Media Ltd</>}
       
-        intro={<>FALCUS MEDIA LTD is a Nigerian company (CAC RC 7022717, incorporated 20 June 2023) that manages Facebook creator Pages and their monetization, runs Meta and Google ads, and helps with account appeals. We are a Meta-verified business (business verification completed December 2026).</>}
+        intro={<>FALCUS MEDIA LTD is a Nigerian company (CAC RC 7022717, incorporated 20 June 2023) that manages Facebook creator Pages and their monetization, runs Meta and Google ads, and helps with account appeals. We are a Meta-verified business (business verification completed in 2024).</>}
       
       />
 
@@ -160,7 +160,7 @@ export default function AboutPage({ onOpenAuditModal }) {
               </div>
               <h3 className="text-xl font-bold mb-3">Verified & Registered</h3>
               <p className="text-sm text-white/90 leading-relaxed">
-                CAC-registered (RC 7022717) and a Meta-verified business (business verification completed December 2026). We are not listed as an official Meta Business Partner and we never claim special access inside Meta.
+                CAC-registered (RC 7022717) and a Meta-verified business (business verification completed in 2024). We are not listed as an official Meta Business Partner and we never claim special access inside Meta.
               </p>
             </div>
 

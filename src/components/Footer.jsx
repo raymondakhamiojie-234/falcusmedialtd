@@ -45,7 +45,7 @@ export default function Footer({ onOpenAuditModal }) {
               <Logo className="ring-border" />
             </Link>
             <p className="mt-3 max-w-md text-ink-muted">
-              Facebook creator Page management and monetization, Meta and Google ads, and account appeal support for creators and businesses across Africa. A Meta-verified business (verification completed December 2026), operating since 2023.
+              Facebook creator Page management and monetization, Meta and Google ads, and account appeal support for creators and businesses across Africa. A Meta-verified business (verification completed in 2024), operating since 2023.
             </p>
             <p className="mt-3 text-ink-muted">
               <a href={`mailto:${SUPPORT_EMAIL}`} className="inline-flex min-h-[44px] items-center text-foreground underline-offset-4 hover:underline">{SUPPORT_EMAIL}</a>
