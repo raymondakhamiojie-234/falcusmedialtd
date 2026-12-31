@@ -63,57 +63,23 @@ export const RESULTS_FOOTNOTE =
 
 // Proof of earnings screenshots (Meta Business Suite earnings dashboard).
 export const PROOF_GALLERY = [
-  {
-    src: "/proof/laff-nation-2026.webp",
-    page: "Laff Nation",
-    caption: "Laff Nation – approx. US$31.6K earned Jan 1 – Dec 12, 2026"
-  },
-  {
-    src: "/proof/viraltv-adventures-2026.webp",
-    page: "ViralTV Adventures",
-    caption: "ViralTV Adventures – approx. US$3,007.77 earned Jan 1 – Dec 12, 2026"
-  },
-  {
-    src: "/proof/promises-world-2026.webp",
-    page: "Promise's World",
-    caption: "Promise's World – approx. US$1.7K earned Jan 1 – Dec 12, 2026"
-  },
-  {
-    src: "/proof/krazemama-fam-2026.webp",
-    page: "Krazemama FAM",
-    caption: "Krazemama FAM – approx. US$932.28 earned Jan 1 – Dec 12, 2026"
-  },
-  {
-    src: "/proof/i-am-aura-2026.webp",
-    page: "I Am Aura",
-    caption: "I Am Aura – approx. US$590.32 earned Jan 1 – Dec 12, 2026"
-  }
+  { src: "/proof/proof-1.webp", label: "Comedy Page", amount: "~US$31.6K", caption: "Comedy Page — approx. US$31.6K earned Jan 1 – Dec 12, 2026" },
+  { src: "/proof/proof-2.webp", label: "Creator Page A", amount: "~US$3,007", caption: "Creator Page A — approx. US$3,007.77 earned Jan 1 – Dec 12, 2026" },
+  { src: "/proof/proof-3.webp", label: "Creator Page B", amount: "~US$1.7K", caption: "Creator Page B — approx. US$1.7K earned Jan 1 – Dec 12, 2026" },
+  { src: "/proof/proof-4.webp", label: "Creator Page C", amount: "~US$932", caption: "Creator Page C — approx. US$932.28 earned Jan 1 – Dec 12, 2026" },
+  { src: "/proof/proof-5.webp", label: "Creator Page D", amount: "~US$590", caption: "Creator Page D — approx. US$590.32 earned Jan 1 – Dec 12, 2026" }
 ];
 
 export const PROOF_SUMMARY =
   "Combined, 24 Pages on one of our manager profiles earned about US$39.4K from Jan 1 to Dec 12, 2026.";
 
 export const PROOF_NOTE =
-  "Figures are approximate earnings shown in Meta's earnings dashboard (Meta Business Suite); shared with creators' permission. Results vary; no earnings are guaranteed.";
-
-// Real, public creator Pages we work with. Only add a Page with a verified URL.
-export const CREATOR_PAGES = [
-  {
-    name: "Edith Hanson Tv",
-    url: "https://www.facebook.com/profile.php?id=100075841222785",
-    platform: "Facebook Page"
-  },
-  {
-    name: "Bazz Blog",
-    url: "https://www.facebook.com/bazzyblogtv",
-    platform: "Facebook Page"
-  }
-];
+  "Figures are approximate earnings shown in Meta's earnings dashboard (Meta Business Suite), shared with creators' permission. Page names and photos are hidden for the creators' privacy. Results vary; no earnings are guaranteed.";
 
 export const CREATOR_STORIES = [
   {
-    title: "Petermic1 earned his first US$10,000 on Facebook",
-    text: "Petermic1, a comedian from Cameroon, earned his first US$10,000 on Facebook while working with Falcus Media."
+    title: "A Cameroonian comedian's first US$10,000 on Facebook",
+    text: "A comedian from Cameroon earned his first US$10,000 on Facebook while working with Falcus Media."
   },
   {
     title: "Earning where Facebook monetization isn't available",

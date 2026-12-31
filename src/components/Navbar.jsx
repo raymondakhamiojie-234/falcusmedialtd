@@ -1,163 +1,120 @@
-import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowUpRight, MessageCircle, Sparkles } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
+import { WhatsAppIcon } from './SocialIcons';
 import { WHATSAPP_NUMBER } from '../data/servicesData';
 
+export const NAV_LINKS = [
+  { path: '/about', label: 'About' },
+  { path: '/services', label: 'Services' },
+  { path: '/case-studies', label: 'Results' },
+  { path: '/blog', label: 'Blog' },
+  { path: '/contact', label: 'Contact' }
+];
+
+// The real Falcus mark in a white tile, as on the portal header. No typed wordmark.
+export function Logo({ className = '' }) {
+  return (
+    <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface ring-2 ring-white ${className}`}>
+      <img src="/logo-mark.webp" alt="" width="26" height="14" className="h-[14px] w-[26px]" />
+    </span>
+  );
+}
+
+// Header structure ported from the portal landing: max-w-6xl, px-4 sm:px-6, h-16,
+// logo left, a few links and one button right. It sits on the blue hero and turns
+// into a white bar once the page scrolls.
 export default function Navbar({ onOpenAuditModal }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
-  const navLinks = [
-    { path: '/', label: 'Home' },
-    { path: '/about', label: 'About' },
-    { path: '/services', label: 'Services' },
-    { path: '/case-studies', label: 'Results' },
-    { path: '/blog', label: 'Blog' },
-    { path: '/contact', label: 'Contact' }
-  ];
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  useEffect(() => { setOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
 
-  const handleWhatsApp = () => {
-    const text = encodeURIComponent("Hello Falcus Media! I would like to inquire about your digital marketing and creator growth services.");
-    window.open(`https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}?text=${text}`, '_blank');
-  };
+  const waHref = `https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hello Falcus Media, I would like to ask about your services.')}`;
+  const onBlue = !scrolled;
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          
-          {/* Brand Logo */}
-          <Link 
-            to="/" 
-            className="flex items-center space-x-3 group text-left focus:outline-none"
+    <header className={`sticky top-0 z-50 transition-colors duration-150 ${onBlue ? 'bg-transparent' : 'border-b border-border bg-surface shadow-sm'}`}>
+      <div className="wrap flex h-16 items-center justify-between gap-4">
+        <Link to="/" className="flex min-h-[44px] items-center rounded-lg" aria-label="Falcus Media Ltd, home">
+          <Logo />
+        </Link>
+
+        <nav className="flex items-center gap-2 sm:gap-6" aria-label="Main">
+          {NAV_LINKS.map((l) => (
+            <NavLink
+              key={l.path}
+              to={l.path}
+              className={({ isActive }) =>
+                `hidden min-h-[44px] items-center rounded text-[15px] font-semibold underline-offset-4 hover:underline lg:inline-flex ${onBlue ? 'text-white' : 'text-foreground'} ${isActive ? 'underline' : ''}`
+              }
+            >
+              {l.label}
+            </NavLink>
+          ))}
+          <button
+            type="button"
+            onClick={onOpenAuditModal}
+            className={onBlue ? 'btn bg-white text-foreground hover:bg-background active:bg-background' : 'btn-primary'}
           >
-            <div className="w-10 h-10 rounded-xl bg-white border border-gray-200 p-1 flex items-center justify-center shadow-sm group-hover:border-[#6366FF] group-hover:scale-105 transition-all duration-300">
-              <img 
-                src="/logo.webp" 
-                alt="Falcus Media Ltd Logo" 
-                className="w-full h-full object-contain"
-              />
-            </div>
-            <div>
-              <div className="flex items-center space-x-1.5">
-                <span className="font-bold text-xl tracking-tight text-gray-900 group-hover:text-[#6366FF] transition-colors">
-                  FALCUS<span className="text-[#6366FF]">MEDIA</span>
-                </span>
-                <span className="px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-indigo-50 text-[#6366FF] border border-indigo-200 rounded">
-                  LTD
-                </span>
-              </div>
-              <p className="text-[11px] text-gray-500 font-medium tracking-wide">Digital & Influencer Agency</p>
-            </div>
-          </Link>
-
-          {/* Desktop Navigation Links (Direct Page Routing) */}
-          <nav className="hidden lg:flex items-center space-x-1 bg-gray-50 p-1.5 rounded-full border border-gray-200">
-            {navLinks.map((link) => {
-              const isActive = location.pathname === link.path;
-              return (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 ${
-                    isActive
-                      ? 'bg-gradient-to-r from-[#6366FF] to-[#7B35FF] text-white shadow-md shadow-indigo-500/25'
-                      : 'text-gray-600 hover:text-gray-900 hover:bg-white'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Action CTAs (No account login, pure direct booking & inquiry) */}
-          <div className="hidden sm:flex items-center space-x-3">
-            <button
-              onClick={handleWhatsApp}
-              className="inline-flex items-center space-x-2 px-3.5 py-2.5 rounded-full text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-all duration-200 cursor-pointer"
-              title="Chat on WhatsApp"
-            >
-              <MessageCircle size={15} className="text-emerald-600" />
-              <span>WhatsApp</span>
-            </button>
-
-            <button
-              onClick={onOpenAuditModal}
-              className="inline-flex items-center space-x-1.5 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#6366FF] to-[#7B35FF] hover:from-[#5457EE] hover:to-[#6E2BE6] shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer"
-            >
-              <span>Book Free Call</span>
-              <ArrowUpRight size={16} />
-            </button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="lg:hidden flex items-center space-x-2">
-            <button
-              onClick={handleWhatsApp}
-              className="p-2 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-200"
-              aria-label="WhatsApp"
-            >
-              <MessageCircle size={18} />
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-xl bg-gray-50 border border-gray-200 text-gray-700 hover:text-gray-900 focus:outline-none cursor-pointer"
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
-          </div>
-
-        </div>
+            Free audit
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-lg lg:hidden ${onBlue ? 'text-white hover:bg-white/10' : 'text-foreground hover:bg-subtle'}`}
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
+            <Menu size={24} />
+          </button>
+        </nav>
       </div>
 
-      {/* Mobile Slide-down Menu */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-gray-200 px-6 py-6 space-y-4 shadow-xl animate-in slide-in-from-top-4 duration-200">
-          <nav className="flex flex-col space-y-2">
-            {navLinks.map((link) => {
-              const isActive = location.pathname === link.path;
-              return (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`px-4 py-3 rounded-xl text-base font-medium transition-colors ${
-                    isActive
-                      ? 'bg-gradient-to-r from-[#6366FF] to-[#7B35FF] text-white font-semibold'
-                      : 'text-gray-700 hover:bg-gray-50'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
+      {open && (
+        <div id="mobile-menu" className="fixed inset-0 z-[60] flex flex-col bg-surface lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <div className="wrap flex h-16 w-full items-center justify-between border-b border-border">
+            <Link to="/" className="flex min-h-[44px] items-center" aria-label="Falcus Media Ltd, home">
+              <Logo className="ring-border" />
+            </Link>
+            <button type="button" onClick={() => setOpen(false)} className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-foreground hover:bg-subtle" aria-label="Close menu">
+              <X size={24} />
+            </button>
+          </div>
+          <nav className="wrap w-full flex-1 overflow-y-auto py-3" aria-label="Mobile">
+            {[{ path: '/', label: 'Home' }, ...NAV_LINKS, { path: '/company', label: 'Company information' }].map((l) => (
+              <NavLink
+                key={l.path}
+                to={l.path}
+                end={l.path === '/'}
+                className={({ isActive }) =>
+                  `flex min-h-[52px] items-center rounded-lg px-3 text-lg font-semibold ${isActive ? 'bg-brand-soft text-primary-ink' : 'text-foreground hover:bg-subtle'}`
+                }
+              >
+                {l.label}
+              </NavLink>
+            ))}
           </nav>
-          
-          <div className="pt-4 border-t border-gray-100 flex flex-col space-y-3">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenAuditModal();
-              }}
-              className="w-full flex items-center justify-center space-x-2 px-5 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-[#6366FF] to-[#7B35FF] shadow-lg shadow-indigo-500/25 cursor-pointer"
-            >
-              <Sparkles size={18} />
-              <span>Book Free Consultation</span>
-              <ArrowUpRight size={18} />
+          <div className="wrap w-full space-y-2 border-t border-border py-4">
+            <button type="button" onClick={() => { setOpen(false); onOpenAuditModal(); }} className="btn-primary w-full">
+              Get a free audit
             </button>
-
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleWhatsApp();
-              }}
-              className="w-full flex items-center justify-center space-x-2 px-5 py-3 rounded-xl font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 cursor-pointer"
-            >
-              <MessageCircle size={18} />
-              <span>Chat on WhatsApp (+234 903 525 0086)</span>
-            </button>
+            <a href={waHref} target="_blank" rel="noreferrer" className="btn-secondary w-full">
+              <WhatsAppIcon size={18} />
+              WhatsApp +234 903 525 0086
+            </a>
           </div>
         </div>
       )}

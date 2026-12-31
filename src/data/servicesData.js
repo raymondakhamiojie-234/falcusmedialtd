@@ -78,8 +78,8 @@ export const CHECKERBOARD_ITEMS = [
   },
   {
     type: "image",
-    imageUrl: "/proof/laff-nation-2026.webp",
-    alt: "Real proof: Laff Nation, approx. US$31.6K earned Jan 1 – Dec 12, 2026 (Meta Business Suite)",
+    imageUrl: "/proof/proof-1.webp",
+    alt: "Real proof: a comedy Page we manage, approx. US$31.6K earned Jan 1 – Dec 12, 2026 (Meta Business Suite)",
     tag: "Real Earnings Proof"
   },
   {

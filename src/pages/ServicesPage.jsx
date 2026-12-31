@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PageHeader } from '../components/ui';
 import { Link } from 'react-router-dom';
 import { 
   ArrowUpRight, 
@@ -107,43 +108,28 @@ export default function ServicesPage({ onOpenAuditModal }) {
   };
 
   return (
-    <div className="bg-white text-slate-900">
+    <div className="">
       
-      {/* 1. Header Banner */}
-      <section className="relative py-24 sm:py-32 bg-gradient-to-b from-[#EEF4FF] via-[#F8FAFC] to-white border-b border-slate-100 overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-5">
-            <Sparkles size={14} />
-            <span>FULL-SERVICE AGENCY SOLUTIONS</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-950 tracking-tight leading-tight mb-6">
-            Premium Social Media & <span className="bg-gradient-to-r from-[#6366FF] to-[#A855F7] bg-clip-text text-transparent">Growth Services</span>
-          </h1>
-
-          <p className="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
-            Facebook creator Page monetization management, Meta and Google ads, content strategy, and honest help with account appeals.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+      
+        title={<>Services, and how we work</>}
+      
+        intro={<>Facebook creator Page monetization management, Meta and Google ads, content strategy, and honest help with account appeals.</>}
+      
+      />
 
       {/* 2. Interactive Instant WhatsApp Service Dispatch (Core Feature) */}
-      <section className="py-20 bg-[#F8FAFC] border-b border-slate-100">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-10 sm:py-14">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
           
-          <div className="rounded-3xl p-8 sm:p-12 bg-white border border-slate-200/90 shadow-xl shadow-slate-200/50">
+          <div className="rounded-xl p-8 sm:p-12 bg-white border border-border shadow-sm">
             
             <div className="text-center max-w-2xl mx-auto mb-8">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-3 border border-emerald-200">
-                <Sparkles size={13} />
-                <span>QUICK WHATSAPP REQUEST</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950 mb-2">
+              
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
                 Order a Service or Request Pricing
               </h2>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-ink-muted">
                 Pick your platform and what you need. Your inquiry opens in WhatsApp, pre-filled for our support line. No sign-up needed.
               </p>
             </div>
@@ -163,8 +149,8 @@ export default function ServicesPage({ onOpenAuditModal }) {
                     }}
                     className={`flex items-center space-x-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                       isSelected
-                        ? 'bg-gradient-to-r from-[#6366FF] to-[#7B35FF] text-white shadow-lg shadow-indigo-600/30 scale-105'
-                        : 'bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 border border-slate-200'
+                        ? 'bg-primary text-white shadow-sm scale-105'
+                        : 'bg-background text-ink-muted hover:text-foreground hover:bg-secondary-hover border border-border'
                     }`}
                   >
                     <Icon size={16} />
@@ -175,18 +161,18 @@ export default function ServicesPage({ onOpenAuditModal }) {
             </div>
 
             {/* Dropdown & Submit */}
-            <div className="max-w-xl mx-auto bg-slate-50 border border-slate-200/80 rounded-2xl p-6 sm:p-8">
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+            <div className="max-w-xl mx-auto bg-surface border border-border rounded-xl p-6 sm:p-8">
+              <label htmlFor="field-1" className="field-label">
                 Select {selectedPlatform} Service
               </label>
 
-              <select
+              <select id="field-1"
                 value={selectedOption}
                 onChange={(e) => setSelectedOption(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-medium text-sm focus:outline-none focus:border-indigo-500 mb-6 cursor-pointer"
+                className="field cursor-pointer mb-6"
               >
                 {PLATFORM_SERVICES[selectedPlatform].options.map((opt, i) => (
-                  <option key={i} value={opt} className="bg-white text-slate-900">
+                  <option key={i} value={opt} className="">
                     {opt}
                   </option>
                 ))}
@@ -194,7 +180,7 @@ export default function ServicesPage({ onOpenAuditModal }) {
 
               <button
                 onClick={handleLaunchWhatsApp}
-                className="w-full flex items-center justify-center space-x-2 py-4 px-6 rounded-xl font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 shadow-xl shadow-emerald-600/30 active:scale-95 transition-all cursor-pointer text-sm sm:text-base"
+                className="w-full flex items-center justify-center space-x-2 py-4 px-6 rounded-xl font-bold text-white bg-primary shadow-sm transition-all cursor-pointer text-sm sm:text-base"
               >
                 <MessageCircle size={20} />
                 <span>Request Service on WhatsApp (+234 903 525 0086)</span>
@@ -208,14 +194,14 @@ export default function ServicesPage({ onOpenAuditModal }) {
       </section>
 
       {/* 3. 6 Core Agency Solutions Detailed Cards */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-16 ">
+        <div className="wrap">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 mb-3">
-              Comprehensive Growth Systems
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">
+              What each service includes
             </h2>
-            <p className="text-sm sm:text-base text-slate-600">
+            <p className="text-sm sm:text-base text-ink-muted">
               We focus on what matters: creator earnings, conversions and revenue.
             </p>
           </div>
@@ -226,35 +212,35 @@ export default function ServicesPage({ onOpenAuditModal }) {
               return (
                 <div 
                   key={i}
-                  className="p-8 rounded-3xl bg-slate-50 border border-slate-200/80 hover:border-indigo-300 hover:bg-white transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-md"
+                  className="p-8 rounded-xl bg-surface border border-border border-border hover:bg-white transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-sm"
                 >
                   <div>
-                    <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-6 border border-indigo-100">
+                    <div className="w-14 h-14 rounded-xl bg-brand-soft text-primary-ink flex items-center justify-center mb-6 border border-border">
                       <Icon size={26} />
                     </div>
 
-                    <h3 className="text-xl font-bold text-slate-950 mb-3 leading-snug">
+                    <h3 className="text-xl font-bold text-foreground mb-3 leading-snug">
                       {svc.title}
                     </h3>
 
-                    <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                    <p className="text-sm text-ink-muted leading-relaxed mb-6">
                       {svc.desc}
                     </p>
 
-                    <div className="space-y-2 pt-4 border-t border-slate-200/60">
+                    <div className="space-y-2 pt-4 border-t border-border">
                       {svc.features.map((feat, idx) => (
-                        <div key={idx} className="flex items-center space-x-2 text-xs text-slate-700">
-                          <CheckCircle size={13} className="text-emerald-600 flex-shrink-0" />
+                        <div key={idx} className="flex items-center space-x-2 text-xs text-ink-muted">
+                          <CheckCircle size={13} className="text-success flex-shrink-0" />
                           <span>{feat}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="pt-6 mt-6 border-t border-slate-200/60">
+                  <div className="pt-6 mt-6 border-t border-border">
                     <button
                       onClick={onOpenAuditModal}
-                      className="inline-flex items-center space-x-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors cursor-pointer"
+                      className="inline-flex items-center space-x-1.5 text-xs font-bold text-primary-ink text-primary-ink transition-colors cursor-pointer"
                     >
                       <span>Inquire About This Service</span>
                       <ArrowUpRight size={15} />
@@ -269,20 +255,19 @@ export default function ServicesPage({ onOpenAuditModal }) {
       </section>
 
       {/* 4. Our 4-Step Working Process */}
-      <section className="py-20 bg-[#F8FAFC] border-t border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-10 sm:py-14">
+        <div className="wrap">
           
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-bold text-indigo-600 uppercase tracking-widest">HOW WE OPERATE</span>
-            <h2 className="text-3xl font-extrabold text-slate-950 mt-2">Our Execution Roadmap</h2>
+            <h2 className="text-3xl font-bold text-foreground mt-2">How a project runs</h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {processSteps.map((item, i) => (
-              <div key={i} className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm relative">
-                <div className="text-3xl font-black text-indigo-600/30 mb-3">{item.step}</div>
-                <h4 className="text-lg font-bold text-slate-950 mb-2">{item.title}</h4>
-                <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+              <div key={i} className="p-6 rounded-xl bg-white border border-border shadow-sm relative">
+                <div className="text-2xl font-bold text-ink-muted mb-3">{item.step}</div>
+                <h3 className="text-lg font-bold text-foreground mb-2">{item.title}</h3>
+                <p className="text-xs text-ink-muted leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -291,29 +276,26 @@ export default function ServicesPage({ onOpenAuditModal }) {
       </section>
 
       {/* 5. FAQs */}
-      <section className="py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="faq" className="scroll-mt-20 py-10 sm:py-14 ">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
           
           <div className="text-center mb-12">
-            <div className="inline-flex items-center space-x-1.5 text-xs font-bold text-indigo-600 uppercase tracking-wider mb-2">
-              <HelpCircle size={14} />
-              <span>FREQUENTLY ASKED QUESTIONS</span>
-            </div>
-            <h2 className="text-3xl font-extrabold text-slate-950">Got Questions About Our Services?</h2>
+            
+            <h2 className="text-3xl font-bold text-foreground">Frequently asked questions</h2>
           </div>
 
-          <div id="client-protection" className="mb-8 p-6 rounded-2xl bg-emerald-50 border border-emerald-200">
-            <h3 className="text-base font-bold text-slate-950 mb-3">Client protection</h3>
-            <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div id="client-protection" className="mb-8 p-6 rounded-xl bg-success-soft border border-border">
+            <h3 className="text-base font-bold text-foreground mb-3">Client protection</h3>
+            <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-ink-muted leading-relaxed">
               {CLIENT_PROTECTION.map((c) => <li key={c}>{c}</li>)}
             </ul>
           </div>
 
           <div className="space-y-4">
             {faqs.map((f, i) => (
-              <div key={i} className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-                <h3 className="text-base font-bold text-slate-950 mb-2">{f.q}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{f.a}</p>
+              <div key={i} className="p-6 rounded-xl bg-surface border border-border">
+                <h3 className="text-base font-bold text-foreground mb-2">{f.q}</h3>
+                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">{f.a}</p>
               </div>
             ))}
           </div>

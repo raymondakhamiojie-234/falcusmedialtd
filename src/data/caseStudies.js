@@ -34,11 +34,11 @@ export const CASE_STUDIES = [
   },
   {
     id: 4,
-    title: "Petermic1: a Cameroonian comedian's first US$10,000 on Facebook",
+    title: "A Cameroonian comedian's first US$10,000 on Facebook",
     category: "Cross-Border",
-    challenge: "Petermic1 creates comedy from Cameroon, where Facebook monetization isn't available to creators directly.",
-    solution: "His Page earns through our Nigeria-based Page management, with an agreed revenue share.",
-    result: "Petermic1 earned his first US$10,000 on Facebook working with Falcus Media.",
+    challenge: "A comedian creates content from Cameroon, where Facebook monetization isn't available to creators directly.",
+    solution: "The Page earns through our Nigeria-based Page management, with an agreed revenue share.",
+    result: "The creator earned his first US$10,000 on Facebook working with Falcus Media.",
     metrics: { earned: "US$10K", country: "Cameroon", platform: "Facebook" },
     iconName: "TrendingUp"
   },
@@ -57,8 +57,8 @@ export const CASE_STUDIES = [
     title: "24 Pages on one manager profile: about US$39.4K in 2026",
     category: "Proof",
     challenge: "Showing real, checkable earnings rather than claims.",
-    solution: "We publish screenshots from Meta's earnings dashboard, shared with the creators' permission and with personal details blurred.",
-    result: "Combined, 24 Pages on one of our manager profiles earned about US$39.4K from Jan 1 to Dec 12, 2026. The largest, Laff Nation, earned about US$31.6K. See the proof gallery on our home page.",
+    solution: "We publish screenshots from Meta's earnings dashboard, shared with the creators' permission and with Page names, photos and personal details hidden.",
+    result: "Combined, 24 Pages on one of our manager profiles earned about US$39.4K from Jan 1 to Dec 12, 2026. The largest, a comedy Page, earned about US$31.6K. See the proof gallery on our home page.",
     metrics: { pages: "24", earned: "≈US$39.4K", period: "Jan 1–Dec 12" },
     iconName: "CheckCircle"
   }

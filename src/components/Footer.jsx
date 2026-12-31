@@ -1,239 +1,103 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, MessageCircle, Phone, Mail, Award } from 'lucide-react';
 import { WHATSAPP_NUMBER, SUPPORT_EMAIL } from '../data/servicesData';
 import { COMPANY } from '../data/companyData';
+import { FacebookIcon, TikTokIcon, WhatsAppIcon } from './SocialIcons';
+import { Logo } from './Navbar';
 
 export default function Footer({ onOpenAuditModal }) {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
+  const waHref = `https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}`;
 
-  const handleWhatsApp = () => {
-    window.open(`https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}`, '_blank');
-  };
+  const socials = [
+    { href: COMPANY.facebookPage, label: 'Falcus Media Ltd on Facebook', Icon: FacebookIcon },
+    { href: 'https://www.tiktok.com/@falcusmedialtd', label: 'Falcus Media Ltd on TikTok', Icon: TikTokIcon },
+    { href: waHref, label: 'Chat with Falcus Media Ltd on WhatsApp', Icon: WhatsAppIcon }
+  ];
+
+  const cols = [
+    { title: 'Company', links: [['/about', 'About us'], ['/case-studies', 'Results and proof'], ['/company', 'Company information'], ['/blog', 'Guides'], ['/contact', 'Contact']] },
+    { title: 'Services', links: [['/services', 'Page monetization'], ['/services', 'Content and video'], ['/services', 'Meta and Google ads'], ['/services', 'Account appeals'], ['/services#faq', 'FAQ']] }
+  ];
 
   return (
-    <footer className="relative bg-[#05060D] border-t border-white/10 text-white pt-20 pb-12 overflow-hidden">
-      
-      {/* Background ambient lighting */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-64 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
+    <footer>
+      {/* Closing call to action, a plain panel on the page ground */}
+      <div className="wrap pb-10 sm:pb-14">
+        <div className="panel flex flex-col gap-5 p-5 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="text-[24px] font-bold leading-tight text-foreground sm:text-[30px]">Get an honest look at your Page</h2>
+            <p className="mt-2 text-ink-muted sm:text-lg">A free audit, and a straight answer on what we can and can’t do for you.</p>
+          </div>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <button type="button" onClick={onOpenAuditModal} className="btn-primary">Get a free Page audit</button>
+            <a href={waHref} target="_blank" rel="noreferrer" className="btn-secondary">
+              <WhatsAppIcon size={18} /> Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Top CTA Banner */}
-        <div className="relative rounded-3xl p-8 sm:p-12 mb-16 overflow-hidden border border-indigo-500/30 bg-gradient-to-r from-[#6366FF] via-[#7B35FF] to-[#8B5CF6] shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div className="max-w-2xl text-center lg:text-left">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider mb-3">
-              <Award size={14} />
-              <span>READY TO SCALE?</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mb-2 leading-tight">
-              Ready to grow your business with a strategy that actually works?
-            </h3>
-            <p className="text-sm sm:text-base text-white/90">
-              Get a free audit of your Page or account and an honest view of what we can and can't do for you.
+      <div className="border-t border-border bg-surface">
+        <div className="wrap grid grid-cols-1 gap-8 py-10 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Link to="/" className="inline-flex min-h-[44px] items-center" aria-label="Falcus Media Ltd, home">
+              <Logo className="ring-border" />
+            </Link>
+            <p className="mt-3 max-w-md text-ink-muted">
+              Facebook creator Page management and monetization, Meta and Google ads, and account appeal support for creators and businesses across Africa. A Meta-verified business (verification completed December 2026), operating since 2023.
             </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center gap-4 flex-shrink-0">
-            <button
-              onClick={onOpenAuditModal}
-              className="px-8 py-4 rounded-full font-bold text-[#6366FF] bg-white hover:bg-gray-100 shadow-xl active:scale-95 transition-all text-sm cursor-pointer flex items-center space-x-2"
-            >
-              <span>Get Your Free Growth Audit</span>
-              <ArrowUpRight size={17} />
-            </button>
-
-            <button
-              onClick={handleWhatsApp}
-              className="px-6 py-4 rounded-full font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-xl active:scale-95 transition-all text-sm cursor-pointer flex items-center space-x-2"
-            >
-              <MessageCircle size={17} />
-              <span>WhatsApp Chat</span>
-            </button>
-          </div>
-        </div>
-
-        {/* 4 Column Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-16 border-b border-white/10">
-          
-          {/* Brand Info */}
-          <div className="lg:col-span-4 space-y-5">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0F1126] border border-indigo-500/30 p-1 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-                <img 
-                  src="/logo.webp" 
-                  alt="Falcus Media Ltd Logo" 
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <span className="font-bold text-2xl tracking-tight text-white">
-                FALCUS<span className="text-[#6366FF]">MEDIA</span>
-              </span>
-            </div>
-
-            <p className="text-sm text-gray-400 leading-relaxed">
-              Facebook creator Page management and monetization, Meta and Google ads, and account appeal support for creators and businesses across Africa. Meta-verified business (business verification completed December 2026). Operating since 2023.
+            <p className="mt-3 text-ink-muted">
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="inline-flex min-h-[44px] items-center text-foreground underline-offset-4 hover:underline">{SUPPORT_EMAIL}</a>
+              <br />
+              <a href={`tel:${WHATSAPP_NUMBER}`} className="inline-flex min-h-[44px] items-center text-foreground underline-offset-4 hover:underline">{COMPANY.whatsappDisplay}, calls and WhatsApp</a>
             </p>
-
-            <div className="space-y-2 text-xs text-gray-400">
-              <div className="flex items-center space-x-2">
-                <Mail size={14} className="text-indigo-400" />
-                <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:text-white transition-colors">
-                  {SUPPORT_EMAIL}
+            <div className="mt-2 flex items-center gap-2">
+              {socials.map(({ href, label, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex h-11 w-11 items-center justify-center rounded-lg bg-secondary text-foreground hover:bg-secondary-hover">
+                  <Icon size={18} />
                 </a>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Phone size={14} className="text-indigo-400" />
-                <a href={`tel:${WHATSAPP_NUMBER}`} className="hover:text-white transition-colors">
-                  {WHATSAPP_NUMBER} (Support & WhatsApp)
-                </a>
-              </div>
-            </div>
-
-            {/* Social Icons */}
-            <div className="flex items-center space-x-3 pt-2">
-              <a
-                href="https://web.facebook.com/p/Falcus-Media-Ltd-100080158770131/"
-                target="_blank"
-                rel="noreferrer"
-                className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all cursor-pointer"
-                aria-label="Facebook"
-              >
-                <span className="font-bold text-sm">f</span>
-              </a>
-              <a
-                href="https://www.tiktok.com/@falcusmedialtd"
-                target="_blank"
-                rel="noreferrer"
-                className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all cursor-pointer"
-                aria-label="TikTok"
-              >
-                <span className="font-bold text-[10px]">TikTok</span>
-              </a>
-              <button
-                onClick={handleWhatsApp}
-                className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-all cursor-pointer"
-                aria-label="WhatsApp"
-              >
-                <MessageCircle size={15} />
-              </button>
+              ))}
             </div>
           </div>
 
-          {/* Core Services Links */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white">Services</h4>
-            <ul className="space-y-2.5 text-sm text-gray-400">
-              <li>
-                <Link to="/services" className="hover:text-white transition-colors block">
-                  Social Media Strategy & Management
-                </Link>
-              </li>
-              <li>
-                <Link to="/services" className="hover:text-white transition-colors block">
-                  Creator Page Monetization Management
-                </Link>
-              </li>
-              <li>
-                <Link to="/services" className="hover:text-white transition-colors block">
-                  Account Appeals & Policy Compliance
-                </Link>
-              </li>
-              <li>
-                <Link to="/services" className="hover:text-white transition-colors block">
-                  Meta & Google Paid Advertising
-                </Link>
-              </li>
-              <li>
-                <Link to="/services" className="hover:text-white transition-colors block">
-                  Influencer Campaign Management
-                </Link>
-              </li>
-              <li>
-                <Link to="/services" className="hover:text-white transition-colors block">
-                  Creator Short-Form Video Scaling
-                </Link>
-              </li>
-            </ul>
-          </div>
+          {cols.map((c) => (
+            <nav key={c.title} className="lg:col-span-2" aria-label={c.title}>
+              <h2 className="font-semibold text-foreground">{c.title}</h2>
+              <ul className="mt-2">
+                {c.links.map(([to, label]) => (
+                  <li key={label}>
+                    <Link to={to} className="inline-flex min-h-[40px] items-center text-ink-muted underline-offset-2 hover:text-foreground hover:underline">{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
 
-          {/* Quick Navigation Links */}
-          <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white">Company</h4>
-            <ul className="space-y-2.5 text-sm text-gray-400">
-              <li>
-                <Link to="/" className="hover:text-white transition-colors block">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="hover:text-white transition-colors block">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link to="/case-studies" className="hover:text-white transition-colors block">
-                  Results & Proof
-                </Link>
-              </li>
-              <li>
-                <Link to="/company" className="hover:text-white transition-colors block">
-                  Company Information
-                </Link>
-              </li>
-              <li>
-                <Link to="/blog" className="hover:text-white transition-colors block">
-                  Knowledge Hub
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="hover:text-white transition-colors block">
-                  Contact Us
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Company registration facts */}
-          <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white">Company Information</h4>
-            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2 text-xs text-gray-400 leading-relaxed">
-              <div className="text-white font-bold">{COMPANY.legalName}</div>
-              <div>
-                Registered with the Corporate Affairs Commission (CAC), Nigeria. RC {COMPANY.rcNumber}.{' '}
-                <a href={COMPANY.cacSearchUrl} target="_blank" rel="noreferrer" className="text-indigo-300 hover:text-white underline">
-                  Verify us on CAC
-                </a>
-              </div>
-              <div>Incorporated {COMPANY.incorporated} under CAMA 2020.</div>
-              <div>Registered office: {COMPANY.registeredOffice}.</div>
-              <Link to="/company" className="inline-block pt-1 text-indigo-300 hover:text-white font-semibold">
-                Full company details →
-              </Link>
+          <div className="sm:col-span-2 lg:col-span-3">
+            <h2 className="font-semibold text-foreground">Registration</h2>
+            <div className="mt-2 space-y-1.5 text-sm text-ink-muted">
+              <p className="font-semibold text-foreground">{COMPANY.legalName}, RC {COMPANY.rcNumber}</p>
+              <p>Registered with the Corporate Affairs Commission (CAC), Nigeria. Incorporated {COMPANY.incorporated} under CAMA 2020.</p>
+              <p>Registered office: {COMPANY.registeredOffice}.</p>
+              <p className="flex flex-wrap gap-x-4">
+                <a href={COMPANY.cacSearchUrl} target="_blank" rel="noreferrer" className="link inline-flex min-h-[44px] items-center">Verify on CAC</a>
+                <Link to="/company" className="link inline-flex min-h-[44px] items-center">Company details</Link>
+              </p>
             </div>
-          </div>
-
-        </div>
-
-        {/* Bottom Bar: Copyright & Dedicated Legal Routes */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
-          <div>
-            © {currentYear} FALCUS MEDIA LTD (RC 7022717). All rights reserved.
-          </div>
-
-          <div className="flex items-center space-x-6">
-            <Link to="/privacy" className="hover:text-white transition-colors">
-              Privacy Policy
-            </Link>
-            <Link to="/terms" className="hover:text-white transition-colors">
-              Terms of Service
-            </Link>
-            <Link to="/contact" className="hover:text-white transition-colors">
-              Support Desk
-            </Link>
           </div>
         </div>
 
+        <div className="border-t border-border">
+          <div className="wrap flex flex-col gap-2 py-4 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+            <span>© {year} FALCUS MEDIA LTD (RC 7022717). Earnings vary and are never guaranteed.</span>
+            <nav className="flex items-center gap-6" aria-label="Legal">
+              <Link to="/privacy" className="inline-flex min-h-[44px] items-center underline-offset-2 hover:text-foreground hover:underline">Privacy</Link>
+              <Link to="/terms" className="inline-flex min-h-[44px] items-center underline-offset-2 hover:text-foreground hover:underline">Terms</Link>
+              <Link to="/contact" className="inline-flex min-h-[44px] items-center underline-offset-2 hover:text-foreground hover:underline">Support</Link>
+            </nav>
+          </div>
+        </div>
       </div>
     </footer>
   );

@@ -1,75 +1,68 @@
 import React from 'react';
-import { BadgeCheck, Info } from 'lucide-react';
 import { RESULTS, RESULTS_FOOTNOTE, PROOF_GALLERY, PROOF_SUMMARY, PROOF_NOTE } from '../data/companyData';
+import { Section, SectionTitle } from './ui';
 
-// "Proven results" figures plus the "Proof of earnings (2026)" screenshot gallery.
-export default function ProofGallery({ showStats = true }) {
+function ProofTile({ item, big = false }) {
   return (
-    <section id="proof" className="relative py-24 bg-white border-t border-b border-slate-100 overflow-hidden">
-      <div className="absolute top-1/3 -left-32 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+    <figure className={`panel overflow-hidden ${big ? 'col-span-2 flex flex-col lg:row-span-2' : ''}`}>
+      <a href={item.src} className={big ? 'flex flex-1 bg-[#0A0A0A]' : 'block'} target="_blank" rel="noreferrer" aria-label={`Open full-size screenshot: ${item.caption}`}>
+        <img
+          src={item.src}
+          srcSet={`${item.src.replace('.webp', '-400.webp')} 400w, ${item.src} 800w`}
+          sizes={big ? '(min-width: 1024px) 740px, 100vw' : '(min-width: 1024px) 360px, 50vw'}
+          alt={`Meta Business Suite earnings screenshot. ${item.caption}`}
+          loading="lazy"
+          decoding="async"
+          width="800"
+          height="800"
+          className={`aspect-square w-full bg-[#0A0A0A] object-contain ${big ? 'lg:aspect-auto lg:h-full' : ''}`}
+        />
+      </a>
+      <figcaption className={`flex gap-x-3 px-3 py-2.5 sm:px-4 sm:py-3 ${big ? 'items-baseline justify-between' : 'flex-col sm:flex-row sm:items-baseline sm:justify-between'}`}>
+        <span className="font-semibold text-foreground">{item.label}</span>
+        <span className="tabular font-semibold text-foreground">{item.amount}</span>
+      </figcaption>
+    </figure>
+  );
+}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {showStats && (
-          <>
-            <div className="max-w-3xl mx-auto text-center mb-12">
-              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-4">
-                <BadgeCheck size={14} />
-                <span>PROVEN RESULTS • FROM OUR BOOKS</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 tracking-tight mb-4">
-                Real Money Earned by Real Creators
-              </h2>
-              <p className="text-base sm:text-lg text-slate-600">
-                We manage Facebook creator Pages and pay creators their share. These are our actual numbers.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
-              {RESULTS.map((r) => (
-                <div key={r.label} className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 shadow-sm">
-                  <div className="text-3xl sm:text-4xl font-extrabold text-slate-950 mb-1">{r.value}</div>
-                  <div className="text-sm font-bold text-indigo-700 mb-2">{r.label}</div>
-                  <p className="text-xs text-slate-600 leading-relaxed">{r.detail}</p>
+// Headline results (optional) and the 2026 proof-of-earnings screenshots.
+// Page names and profile photos are hidden in every screenshot for the creators' privacy.
+export default function ProofGallery({ showStats = false }) {
+  const [first, second, third, ...rest] = PROOF_GALLERY;
+  return (
+    <Section id="proof">
+      {showStats && (
+        <div className="mb-12">
+          <SectionTitle title="Our numbers" intro="We manage Facebook creator Pages and pay creators their share. These figures come from our own books." />
+          <div className="panel divide-y divide-border">
+            {RESULTS.map((r) => (
+              <div key={r.label} className="grid gap-1 px-5 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
+                <p className="tabular text-[26px] font-bold leading-tight text-foreground">{r.value}</p>
+                <div>
+                  <p className="font-semibold text-foreground">{r.label}</p>
+                  <p className="text-ink-muted">{r.detail}</p>
                 </div>
-              ))}
-            </div>
-            <p className="text-xs text-slate-500 text-center max-w-3xl mx-auto mb-20">{RESULTS_FOOTNOTE}</p>
-          </>
-        )}
-
-        <div className="max-w-3xl mx-auto text-center mb-10">
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-950 mb-3">
-            Proof of earnings (2026)
-          </h3>
-          <p className="text-sm sm:text-base text-slate-600">{PROOF_SUMMARY}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-sm text-ink-muted">{RESULTS_FOOTNOTE}</p>
         </div>
+      )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {PROOF_GALLERY.map((item) => (
-            <figure key={item.src} className="rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 shadow-md">
-              <a href={item.src} target="_blank" rel="noreferrer" aria-label={`Open full-size proof for ${item.page}`}>
-                <img
-                  src={item.src}
-                  alt={`Meta Business Suite earnings screenshot for ${item.caption}`}
-                  loading="lazy"
-                  width="1200"
-                  height="1200"
-                  className="w-full h-auto"
-                />
-              </a>
-              <figcaption className="px-4 py-3 bg-white text-xs sm:text-sm text-slate-700 font-medium border-t border-slate-200">
-                {item.caption}
-              </figcaption>
-            </figure>
-          ))}
+      <SectionTitle title="Proof of earnings, 2026" intro={PROOF_SUMMARY} />
+
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        <ProofTile item={first} big />
+        <ProofTile item={second} />
+        <ProofTile item={third} />
+        {rest.map((item) => <ProofTile key={item.src} item={item} />)}
+        <div className="panel col-span-2 flex flex-col justify-center p-5 lg:col-span-1">
+          <h3 className="text-[17px] font-semibold text-foreground">Why the names are hidden</h3>
+          <p className="mt-1 text-ink-muted">{PROOF_NOTE}</p>
+          <p className="mt-2 text-ink-muted">Each amount covers 1 January to 12 December 2026. Tap a screenshot to see it full size.</p>
         </div>
-
-        <p className="mt-6 flex items-start justify-center gap-2 text-xs text-slate-500 text-center max-w-3xl mx-auto">
-          <Info size={14} className="flex-shrink-0 mt-0.5" />
-          <span>{PROOF_NOTE}</span>
-        </p>
       </div>
-    </section>
+    </Section>
   );
 }

@@ -1,185 +1,90 @@
-import React, { useState } from 'react';
-import { X, CheckCircle2, Sparkles, ArrowUpRight, MessageCircle } from 'lucide-react';
-import { WHATSAPP_NUMBER } from '../data/servicesData';
+import React, { useEffect, useRef, useState } from 'react';
+import { X } from 'lucide-react';
+import { WhatsAppIcon } from './SocialIcons';
+import { WHATSAPP_NUMBER, SUPPORT_EMAIL } from '../data/servicesData';
 
+// Free audit request. The site has no backend, so the form doesn't pretend to submit:
+// it opens WhatsApp with the details filled in, and the person sends it themselves.
 export default function FreeAuditModal({ isOpen, onClose }) {
   const [name, setName] = useState('');
-  const [contactInfo, setContactInfo] = useState('');
   const [platform, setPlatform] = useState('Facebook');
   const [profileUrl, setProfileUrl] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [issue, setIssue] = useState('');
+  const firstField = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    firstField.current?.focus();
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
-  };
-
-  const handleWhatsAppInstant = () => {
-    const text = encodeURIComponent(
-      `Hello Falcus Media! I would like to request a Free Growth & Account Audit for my ${platform} page: ${profileUrl || '(will provide)'}`
-    );
-    window.open(`https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}?text=${text}`, '_blank');
-  };
-
-  const handleReset = () => {
-    setSubmitted(false);
-    setName('');
-    setContactInfo('');
-    setProfileUrl('');
+    const text = [
+      'Hello Falcus Media, I would like a free Page audit.',
+      `Name: ${name}`,
+      `Platform: ${platform}`,
+      `Page link: ${profileUrl}`,
+      issue ? `What I need help with: ${issue}` : null
+    ].filter(Boolean).join('\n');
+    window.open(`https://wa.me/${WHATSAPP_NUMBER.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl shadow-indigo-100/50">
-        
-        {/* Close Button */}
-        <button
-          onClick={handleReset}
-          className="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 flex items-center justify-center cursor-pointer transition-colors"
-          aria-label="Close modal"
-        >
-          <X size={18} />
-        </button>
+    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-[#1C1E21]/50 sm:items-center sm:p-4" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="audit-title"
+        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-xl bg-surface p-5 shadow-xl sm:rounded-xl sm:p-6"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <h2 id="audit-title" className="text-[22px] font-bold leading-tight text-foreground">Get a free Page audit</h2>
+          <button type="button" onClick={onClose} className="-mr-2 -mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-foreground hover:bg-subtle" aria-label="Close">
+            <X size={22} />
+          </button>
+        </div>
+        <p className="mt-1 text-ink-muted">
+          We look at your Page’s monetization eligibility, policy standing and what’s holding it back, then tell you honestly what we can and can’t do. No account needed, and we never ask for your password.
+        </p>
 
-        {submitted ? (
-          <div className="text-center py-6 animate-in zoom-in-95 duration-200">
-            <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4 border border-emerald-200">
-              <CheckCircle2 size={36} />
-            </div>
-            
-            <h3 className="text-2xl font-extrabold text-slate-950 mb-2">Audit Request Booked!</h3>
-            
-            <p className="text-sm text-slate-600 leading-relaxed mb-6">
-              Thank you, <strong className="text-slate-950">{name}</strong>. Our team will review your <span className="text-indigo-600 font-semibold">{platform}</span> profile and reach out to <strong className="text-slate-950">{contactInfo}</strong>, usually within one working day.
-            </p>
-
-            <div className="space-y-3">
-              <button
-                onClick={handleWhatsAppInstant}
-                className="w-full flex items-center justify-center space-x-2 py-3.5 px-6 rounded-xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition-all text-sm cursor-pointer shadow-lg shadow-emerald-600/30"
-              >
-                <MessageCircle size={18} />
-                <span>Fast-Track on WhatsApp Now</span>
-                <ArrowUpRight size={16} />
-              </button>
-
-              <button
-                onClick={handleReset}
-                className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 transition-colors cursor-pointer"
-              >
-                Done / Close
-              </button>
-            </div>
-          </div>
-        ) : (
+        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <div className="flex items-center space-x-2 text-indigo-600 text-xs font-bold uppercase tracking-wider mb-2">
-              <Sparkles size={14} />
-              <span>NO ACCOUNT NEEDED • 100% FREE</span>
-            </div>
-
-            <h3 className="text-2xl font-extrabold text-slate-950 mb-2">
-              Book Your Free Growth Audit
-            </h3>
-
-            <p className="text-xs sm:text-sm text-slate-500 mb-6">
-              Get an expert breakdown of your account monetization eligibility, audience bottlenecks, and policy standing.
-            </p>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                  Your Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Samuel Okafor"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-indigo-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                  Email or WhatsApp Number <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={contactInfo}
-                  onChange={(e) => setContactInfo(e.target.value)}
-                  placeholder="e.g. +234 903 525 0086 or samuel@example.com"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-indigo-500"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Platform
-                  </label>
-                  <select
-                    value={platform}
-                    onChange={(e) => setPlatform(e.target.value)}
-                    className="w-full px-3 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-indigo-500 cursor-pointer"
-                  >
-                    <option value="Facebook">Facebook</option>
-                    <option value="Instagram">Instagram</option>
-                    <option value="YouTube">YouTube</option>
-                    <option value="TikTok">TikTok</option>
-                    <option value="Website / Ads">Website / Ads</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Page Link or Handle
-                  </label>
-                  <input
-                    type="text"
-                    value={profileUrl}
-                    onChange={(e) => setProfileUrl(e.target.value)}
-                    placeholder="@handle or URL"
-                    className="w-full px-3 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-indigo-500"
-                  />
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full mt-2 py-3.5 px-6 rounded-xl font-bold text-white bg-gradient-to-r from-[#6366FF] to-[#7B35FF] hover:from-[#5457EE] hover:to-[#6E2BE6] shadow-lg shadow-indigo-600/30 active:scale-[0.99] transition-all text-sm cursor-pointer flex items-center justify-center space-x-2"
-              >
-                <span>Request Free Audit Now</span>
-                <ArrowUpRight size={16} />
-              </button>
-
-              <div className="relative my-3 text-center">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-slate-200" />
-                </div>
-                <span className="relative px-3 bg-white text-[11px] text-slate-400 uppercase tracking-wider">
-                  or speak directly
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleWhatsAppInstant}
-                className="w-full py-3 px-6 rounded-xl font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 active:scale-[0.99] transition-all text-xs cursor-pointer flex items-center justify-center space-x-2"
-              >
-                <MessageCircle size={15} />
-                <span>WhatsApp Consultation</span>
-              </button>
-
-            </form>
+            <label htmlFor="audit-name" className="field-label">Your name</label>
+            <input id="audit-name" ref={firstField} type="text" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className="field" />
           </div>
-        )}
-
+          <div>
+            <label htmlFor="audit-platform" className="field-label">Platform</label>
+            <select id="audit-platform" value={platform} onChange={(e) => setPlatform(e.target.value)} className="field">
+              <option>Facebook</option>
+              <option>Instagram</option>
+              <option>YouTube</option>
+              <option>TikTok</option>
+              <option>Website or ads</option>
+            </select>
+          </div>
+          <div>
+            <label htmlFor="audit-url" className="field-label">Page link or handle</label>
+            <input id="audit-url" type="text" required inputMode="url" autoCapitalize="none" spellCheck={false} placeholder="facebook.com/yourpage" value={profileUrl} onChange={(e) => setProfileUrl(e.target.value)} className="field" />
+          </div>
+          <div>
+            <label htmlFor="audit-issue" className="field-label">What do you need help with? (optional)</label>
+            <textarea id="audit-issue" rows={3} value={issue} onChange={(e) => setIssue(e.target.value)} className="field" />
+          </div>
+          <button type="submit" className="btn-primary w-full">
+            <WhatsAppIcon size={18} /> Send request on WhatsApp
+          </button>
+          <p className="text-sm text-ink-muted">
+            This opens WhatsApp with your details filled in. Prefer email? Write to <a href={`mailto:${SUPPORT_EMAIL}`} className="link">{SUPPORT_EMAIL}</a>.
+          </p>
+        </form>
       </div>
     </div>
   );
