@@ -1,4 +1,48 @@
+// Blog posts. A full article = an entry with a `slug` + src/content/blog/<slug>.md (body only, no H1)
+// + cover images in public/blog/<slug>/cover-1200.webp and cover-400.webp.
+// The /blog/:slug page, its prerendered head, JSON-LD and the sitemap entry are driven from here.
+// Entries without a slug are short summaries shown in a pop-up on /blog.
 export const BLOG_POSTS = [
+  {
+    id: 8,
+    slug: "youtube-partner-program-requirements-2027",
+    title: "What Are the New YouTube Partner Program Requirements From 1 February 2027?",
+    metaTitle: "YouTube Partner Program Requirements 2027: New Rules",
+    description: "Learn the new YouTube Partner Program requirements from 1 February 2027, including 8,000 watch hours, Shorts monetization rules and the January deadline.",
+    excerpt: "From 1 February 2027 new YPP applicants need 1,000 subscribers plus 8,000 qualified watch hours or 20 million Shorts views, and existing partners must accept the updated terms by 31 January.",
+    category: "YouTube",
+    author: "Falcus Media",
+    date: "1 January 2027",
+    datePublished: "2027-01-01",
+    dateModified: "2027-01-01",
+    readTime: "7 min read",
+    image: "/blog/youtube-partner-program-requirements-2027/cover-1200.webp",
+    imageSmall: "/blog/youtube-partner-program-requirements-2027/cover-400.webp",
+    imageWidth: 1200,
+    imageHeight: 670,
+    imageAlt: "Flat illustration of a video player surrounded by a clock, a calendar, a phone playing a Short, progress bars and a checklist, representing YouTube Partner Program requirements",
+    tags: ["YouTube Partner Program", "YPP 2027", "Shorts"]
+  },
+  {
+    id: 7,
+    slug: "tiktok-creator-rewards-nigeria",
+    title: "How Does the TikTok Creator Rewards Program Work, and Can Nigerian Creators Join?",
+    metaTitle: "TikTok Creator Rewards Program: Nigeria & Eligibility",
+    description: "Learn how the TikTok Creator Rewards Program works, its eligibility requirements, supported countries and how Nigerian creators can prepare for monetization.",
+    excerpt: "How TikTok calculates Creator Rewards, the follower and view requirements, what counts as original, and why creators based in Nigeria can't join from Nigeria yet.",
+    category: "TikTok",
+    author: "Falcus Media",
+    date: "1 January 2027",
+    datePublished: "2027-01-01",
+    dateModified: "2027-01-01",
+    readTime: "8 min read",
+    image: "/blog/tiktok-creator-rewards-nigeria/cover-1200.webp",
+    imageSmall: "/blog/tiktok-creator-rewards-nigeria/cover-400.webp",
+    imageWidth: 1200,
+    imageHeight: 670,
+    imageAlt: "Flat illustration of a phone playing a short video, with a globe with map pins, a rewards coin, a checklist, a views chart and an ID card, representing TikTok Creator Rewards eligibility",
+    tags: ["TikTok", "Creator Rewards", "Nigeria"]
+  },
   {
     id: 1,
     title: "How Facebook Content Monetization Works for African Creators",
@@ -75,3 +119,6 @@ export const BLOG_CATEGORIES = [
   "YouTube",
   "General"
 ];
+
+export const FULL_POSTS = BLOG_POSTS.filter((p) => p.slug);
+export const postBySlug = (slug) => FULL_POSTS.find((p) => p.slug === slug);

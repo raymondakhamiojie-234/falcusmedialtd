@@ -11,6 +11,7 @@ import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
 import CaseStudiesPage from './pages/CaseStudiesPage';
 import BlogPage from './pages/BlogPage';
+import BlogPostPage from './pages/BlogPostPage';
 import ContactPage from './pages/ContactPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
@@ -38,6 +39,7 @@ export default function App() {
               <Route path="/services" element={<ServicesPage onOpenAuditModal={openAudit} />} />
               <Route path="/case-studies" element={<CaseStudiesPage onOpenAuditModal={openAudit} />} />
               <Route path="/blog" element={<BlogPage onOpenAuditModal={openAudit} />} />
+              <Route path="/blog/:slug" element={<BlogPostPage onOpenAuditModal={openAudit} />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/company" element={<CompanyPage />} />

@@ -52,6 +52,11 @@ Falcus Media does not sell social media accounts, followers, views, watch hours 
 
 Earnings vary and are never guaranteed.
 
+## Guides (blog articles)
+
+- [What Are the New YouTube Partner Program Requirements From 1 February 2027?](https://www.falcusmedia.com/blog/youtube-partner-program-requirements-2027): from 1 Feb 2027 new YPP applicants need 1,000 subscribers plus 8,000 qualified watch hours (365 days) or 20M qualified Shorts views (90 days); existing partners must accept updated terms in YouTube Studio by 31 Jan 2027. Based on YouTube Help pages.
+- [How Does the TikTok Creator Rewards Program Work, and Can Nigerian Creators Join?](https://www.falcusmedia.com/blog/tiktok-creator-rewards-nigeria): eligibility (18+, 10,000 followers, 100,000 views in 30 days, original videos of 1 minute+), qualified views, and why creators based in Nigeria cannot join from Nigeria on TikTok's published country list. Based on TikTok Help Center pages.
+
 ## Pages
 
 - [Home](https://www.falcusmedia.com/)
@@ -59,6 +64,7 @@ Earnings vary and are never guaranteed.
 - [Services and FAQ](https://www.falcusmedia.com/services)
 - [Results and proof](https://www.falcusmedia.com/case-studies)
 - [Company information](https://www.falcusmedia.com/company)
+- [Guides for creators (blog)](https://www.falcusmedia.com/blog)
 - [Contact](https://www.falcusmedia.com/contact)
 - [Terms of Service](https://www.falcusmedia.com/terms)
 - [Privacy Policy](https://www.falcusmedia.com/privacy)

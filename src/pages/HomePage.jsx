@@ -131,8 +131,8 @@ export default function HomePage({ onOpenAuditModal }) {
         />
         <div className="panel divide-y divide-border">
           {posts.map((p) => (
-            <Link key={p.id} to="/blog" className="group flex items-center gap-4 px-4 py-4 hover:bg-subtle sm:px-5">
-              <img src={p.image.replace('w=800', 'w=240')} alt="" width="96" height="64" loading="lazy" decoding="async" className="h-16 w-24 shrink-0 rounded-lg bg-background object-cover" />
+            <Link key={p.id} to={p.slug ? `/blog/${p.slug}` : '/blog'} className="group flex items-center gap-4 px-4 py-4 hover:bg-subtle sm:px-5">
+              <img src={p.imageSmall || p.image.replace('w=800', 'w=240')} alt="" width="96" height="64" loading="lazy" decoding="async" className="h-16 w-24 shrink-0 rounded-lg bg-background object-cover" />
               <div className="min-w-0">
                 <h3 className="font-semibold leading-snug text-foreground group-hover:underline underline-offset-4">{p.title}</h3>
                 <p className="mt-0.5 text-sm text-ink-muted">{p.readTime}</p>

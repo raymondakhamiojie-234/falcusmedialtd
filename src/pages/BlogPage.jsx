@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/ui';
 import { Calendar, Clock, ArrowUpRight, BookOpen, Search, X } from 'lucide-react';
 import { BLOG_POSTS, BLOG_CATEGORIES } from '../data/blogData';
@@ -23,7 +24,7 @@ export default function BlogPage({ onOpenAuditModal }) {
       
         title={<>Guides for creators</>}
       
-        intro={<>Plain guides on Facebook monetization, restricted Pages and appeals, and growing a creator Page inside Meta’s rules.</>}
+        intro={<>Plain guides on Facebook monetization, restricted Pages and appeals, YouTube Partner Program rules and TikTok Creator Rewards.</>}
       
       />
 
@@ -77,8 +78,10 @@ export default function BlogPage({ onOpenAuditModal }) {
                 <div>
                   <div className="relative h-52 overflow-hidden bg-background">
                     <img
-                      src={post.image}
-                      alt={post.title}
+                      src={post.imageSmall || post.image}
+                      srcSet={post.imageSmall ? `${post.imageSmall} 400w, ${post.image} 1200w` : undefined}
+                      sizes={post.imageSmall ? '(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw' : undefined}
+                      alt={post.imageAlt || post.title}
                       width="800"
                       height="416"
                       loading="lazy"
@@ -106,7 +109,7 @@ export default function BlogPage({ onOpenAuditModal }) {
                     </div>
 
                     <h3 className="text-lg font-bold text-foreground group-text-primary-ink transition-colors line-clamp-2 leading-snug mb-3">
-                      {post.title}
+                      {post.slug ? <Link to={`/blog/${post.slug}`} className="hover:underline underline-offset-4">{post.title}</Link> : post.title}
                     </h3>
 
                     <p className="text-sm text-ink-muted line-clamp-3 leading-relaxed mb-4">
@@ -124,6 +127,16 @@ export default function BlogPage({ onOpenAuditModal }) {
                 </div>
 
                 <div className="p-6 pt-0 border-t border-border mt-4">
+                  {post.slug ? (
+                    <Link
+                      to={`/blog/${post.slug}`}
+                      aria-label={`Read the full article: ${post.title}`}
+                      className="w-full mt-4 flex items-center justify-between text-xs font-bold text-primary-ink transition-colors"
+                    >
+                      <span>Read full article</span>
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </Link>
+                  ) : (
                   <button
                     onClick={() => setSelectedPost(post)}
                     className="w-full mt-4 flex items-center justify-between text-xs font-bold text-primary-ink group-text-primary-ink transition-colors cursor-pointer"
@@ -131,6 +144,7 @@ export default function BlogPage({ onOpenAuditModal }) {
                     <span>Read Article Summary</span>
                     <ArrowUpRight size={15} />
                   </button>
+                  )}
                 </div>
               </article>
             ))}

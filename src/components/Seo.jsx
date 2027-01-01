@@ -21,6 +21,10 @@ export default function Seo() {
     setMeta('meta[property="og:url"]', 'content', m.url);
     setMeta('meta[name="twitter:title"]', 'content', m.title);
     setMeta('meta[name="twitter:description"]', 'content', m.description);
+    setMeta('meta[property="og:image"]', 'content', m.image);
+    setMeta('meta[name="twitter:image"]', 'content', m.image);
+    setMeta('meta[property="og:type"]', 'content', m.type);
+    setMeta('meta[name="twitter:card"]', 'content', m.type === 'article' ? 'summary_large_image' : 'summary');
   }, [pathname]);
   return null;
 }

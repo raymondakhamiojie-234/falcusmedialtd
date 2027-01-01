@@ -1,7 +1,10 @@
 // Per-route <title>, meta description and canonical. Used at runtime (src/components/Seo.jsx)
 // and at build time (scripts/prerender-meta.mjs writes dist/<route>/index.html with these tags,
 // so crawlers that don't run JavaScript still get the right head for each page).
+import { postBySlug } from './blogData.js';
+
 export const SITE = 'https://www.falcusmedia.com';
+export const DEFAULT_IMAGE = SITE + '/logo.webp';
 
 export const ROUTE_META = {
   '/': {
@@ -21,8 +24,8 @@ export const ROUTE_META = {
     description: 'Documented results from our books: US$500K+ creator earnings managed in 2025, US$261K+ managed and US$179.8K+ paid out Jan–Oct 2026, with Meta earnings screenshots.'
   },
   '/blog': {
-    title: 'Guides for Facebook Creators | Falcus Media Ltd',
-    description: 'Plain guides on Facebook content monetization, restricted Pages and appeals, and growing a creator Page within Meta’s rules.'
+    title: 'Creator Guides: Facebook, YouTube, TikTok | Falcus Media',
+    description: 'Plain guides for creators: Facebook content monetization, restricted Pages and appeals, YouTube Partner Program rules and TikTok Creator Rewards eligibility.'
   },
   '/contact': {
     title: 'Contact Falcus Media Ltd | WhatsApp +234 903 525 0086',
@@ -42,7 +45,22 @@ export const ROUTE_META = {
   }
 };
 
+// Full blog articles (src/data/blogData.js entries with a slug) get their own head.
+export function postMeta(post) {
+  return {
+    title: post.metaTitle,
+    description: post.description,
+    url: `${SITE}/blog/${post.slug}`,
+    image: SITE + post.image,
+    imageAlt: post.imageAlt,
+    type: 'article',
+  };
+}
+
 export function metaFor(path) {
   const clean = path.replace(/\/+$/, '') || '/';
-  return { ...(ROUTE_META[clean] || ROUTE_META['/']), url: SITE + (clean === '/' ? '/' : clean) };
+  const m = clean.match(/^\/blog\/([a-z0-9-]+)$/);
+  const post = m && postBySlug(m[1]);
+  if (post) return postMeta(post);
+  return { image: DEFAULT_IMAGE, type: 'website', ...(ROUTE_META[clean] || ROUTE_META['/']), url: SITE + (clean === '/' ? '/' : clean) };
 }
