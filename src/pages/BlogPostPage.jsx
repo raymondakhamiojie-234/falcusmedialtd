@@ -69,6 +69,11 @@ export default function BlogPostPage({ onOpenAuditModal }) {
             decoding="async"
             className="block h-auto w-full bg-background"
           />
+          {post.imageCredit && (
+            <p className="px-5 pt-2 text-xs text-ink-muted sm:px-10">
+              Photo: <a href={post.imageCredit.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{post.imageCredit.name} on {post.imageCredit.source}</a>. Logo shown for editorial identification only; Falcus Media is not affiliated with or endorsed by the platform.
+            </p>
+          )}
           <div className="px-5 py-8 sm:px-10 sm:py-10">
             {html ? (
               <div className="article-body" onClick={onBodyClick} dangerouslySetInnerHTML={{ __html: html }} />

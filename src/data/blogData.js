@@ -20,7 +20,8 @@ export const BLOG_POSTS = [
     imageSmall: "/blog/youtube-partner-program-requirements-2027/cover-400.webp",
     imageWidth: 1200,
     imageHeight: 670,
-    imageAlt: "Flat illustration of a video player surrounded by a clock, a calendar, a phone playing a Short, progress bars and a checklist, representing YouTube Partner Program requirements",
+    imageAlt: "Photo of a hand holding a smartphone showing the YouTube mobile site, beside the YouTube logo and the title YouTube Partner Program: the new rules from 1 February 2027 (photo: Deepanker Verma on Pexels)",
+    imageCredit: { name: "Deepanker Verma", source: "Pexels", url: "https://www.pexels.com/photo/close-up-of-youtube-app-on-smartphone-screen-41056712/" },
     tags: ["YouTube Partner Program", "YPP 2027", "Shorts"]
   },
   {
@@ -40,7 +41,8 @@ export const BLOG_POSTS = [
     imageSmall: "/blog/tiktok-creator-rewards-nigeria/cover-400.webp",
     imageWidth: 1200,
     imageHeight: 670,
-    imageAlt: "Flat illustration of a phone playing a short video, with a globe with map pins, a rewards coin, a checklist, a views chart and an ID card, representing TikTok Creator Rewards eligibility",
+    imageAlt: "Photo of a smartphone on a wooden table showing the TikTok logo, beside the TikTok logo and the title TikTok Creator Rewards: can Nigerian creators join? (photo: BM Amaro on Pexels)",
+    imageCredit: { name: "BM Amaro", source: "Pexels", url: "https://www.pexels.com/photo/tik-tok-logo-on-smartphone-20716653/" },
     tags: ["TikTok", "Creator Rewards", "Nigeria"]
   },
   {
