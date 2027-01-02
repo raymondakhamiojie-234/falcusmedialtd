@@ -180,6 +180,7 @@ export default function ServicesPage({ onOpenAuditModal }) {
 
               <button
                 onClick={handleLaunchWhatsApp}
+                data-lead="whatsapp"
                 className="w-full flex items-center justify-center space-x-2 py-4 px-6 rounded-xl font-bold text-white bg-primary shadow-sm transition-all cursor-pointer text-sm sm:text-base"
               >
                 <MessageCircle size={20} />

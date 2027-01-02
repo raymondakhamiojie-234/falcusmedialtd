@@ -9,6 +9,33 @@
       gtag('js', new Date());
       gtag('config', 'G-GJQM1S0F66');
     </script>
+    <!-- Lead tracking: WhatsApp / email / phone clicks and contact form submits -> GA4 generate_lead -->
+    <script>
+      (function () {
+        function lead(method, url) {
+          if (typeof gtag !== 'function') return;
+          gtag('event', 'generate_lead', { method: method, link_url: url || '', page_path: location.pathname, transport_type: 'beacon' });
+        }
+        function methodFor(href) {
+          var h = (href || '').toLowerCase();
+          if (h.indexOf('https://wa.me') === 0 || h.indexOf('https://api.whatsapp.com') === 0 || h.indexOf('whatsapp:') === 0) return 'whatsapp';
+          if (h.indexOf('mailto:') === 0) return 'email';
+          if (h.indexOf('tel:') === 0) return 'phone';
+          return null;
+        }
+        document.addEventListener('click', function (e) {
+          var t = e.target && e.target.closest ? e.target.closest('a[href], [data-lead]') : null;
+          if (!t) return;
+          if (t.hasAttribute('data-lead')) { lead(t.getAttribute('data-lead'), t.getAttribute('href') || ''); return; }
+          var href = t.getAttribute('href');
+          var m = methodFor(href);
+          if (m) lead(m, href);
+        }, true);
+        document.addEventListener('submit', function (e) {
+          if (e.target && e.target.tagName === 'FORM') lead('form', '');
+        }, true);
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Falcus Media Ltd | Facebook Creator Monetization Management (CAC RC 7022717)</title>

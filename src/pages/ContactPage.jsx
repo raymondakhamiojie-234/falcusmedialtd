@@ -92,6 +92,7 @@ export default function ContactPage() {
 
               <button
                 onClick={handleWhatsApp}
+                data-lead="whatsapp"
                 className="w-full flex items-center justify-center space-x-2 py-3.5 px-5 rounded-xl font-bold text-white bg-primary hover:bg-primary-hover transition-all text-sm cursor-pointer shadow-sm"
               >
                 <span>Start WhatsApp Chat</span>
@@ -116,6 +117,7 @@ export default function ContactPage() {
 
               <button
                 onClick={handleCall}
+                data-lead="phone"
                 className="w-full flex items-center justify-center space-x-2 py-3.5 px-5 rounded-xl font-bold text-white bg-primary transition-all text-sm cursor-pointer shadow-sm"
               >
                 <span>Call Us Now</span>
@@ -140,6 +142,7 @@ export default function ContactPage() {
 
               <button
                 onClick={handleEmail}
+                data-lead="email"
                 className="w-full flex items-center justify-center space-x-2 py-3.5 px-5 rounded-xl font-bold text-white bg-primary hover:bg-primary-hover transition-all text-sm cursor-pointer shadow-sm shadow-rose-600/30"
               >
                 <span>Send Email</span>
@@ -336,6 +339,7 @@ export default function ContactPage() {
                 </p>
                 <button
                   onClick={handleWhatsApp}
+                data-lead="whatsapp"
                   className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-primary-ink bg-white hover:bg-background transition-all cursor-pointer shadow"
                 >
                   Ask About an Appeal on WhatsApp
